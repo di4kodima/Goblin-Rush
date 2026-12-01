@@ -1,0 +1,19 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2012
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Goblin rush", "Goblin rush.csproj", "{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+	Debug|Any CPU = Debug|Any CPU
+	ExportDebug|Any CPU = ExportDebug|Any CPU
+	ExportRelease|Any CPU = ExportRelease|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}.ExportDebug|Any CPU.ActiveCfg = ExportDebug|Any CPU
+		{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}.ExportDebug|Any CPU.Build.0 = ExportDebug|Any CPU
+		{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}.ExportRelease|Any CPU.ActiveCfg = ExportRelease|Any CPU
+		{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}.ExportRelease|Any CPU.Build.0 = ExportRelease|Any CPU
+	EndGlobalSection
+EndGlobal
