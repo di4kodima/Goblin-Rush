@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cav5eklxunvmo"]
+
+[ext_resource type="PackedScene" uid="uid://cpbxsyop530bk" path="res://Prefabs/tower_scene.tscn" id="1_470g4"]
+
+[node name="Control" type="Control" unique_id=143674096]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=476541749]
+layout_mode = 0
+offset_top = 23.0
+offset_right = 192.0
+offset_bottom = 280.0
+columns = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GridContainer" unique_id=290302061]
+layout_mode = 2
+
+[node name="TowerScene" parent="GridContainer/VBoxContainer" unique_id=1862569397 instance=ExtResource("1_470g4")]
+
+[node name="Label" type="Label" parent="GridContainer/VBoxContainer" unique_id=1529162376]
+layout_mode = 2
+text = "Башня 1"
+
+[node name="Label" type="Label" parent="." unique_id=1758530123]
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 23.0
+text = "БАШНИ"
+horizontal_alignment = 1
+metadata/_edit_group_ = true
