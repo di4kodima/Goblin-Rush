@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://dpgp6eanuyr4h"]
+
+[ext_resource type="Script" uid="uid://d0n5a4icqjc4r" path="res://Scripts/CS/Wave.cs" id="1_2eo8c"]
+
+[resource]
+script = ExtResource("1_2eo8c")

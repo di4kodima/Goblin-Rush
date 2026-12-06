@@ -1,10 +1,9 @@
 using Godot;
 using System;
 
-public partial class Enemy : CharacterBody2D
+public partial class Enemy : PathFollow2D
 {
     [Export] public float Speed = 120.0f;
-    [Export] public PathFollow2D PathFollow;
     [Export] public AnimatedSprite2D AnimSprite;
 
     // Порог, чтобы анимация не дёргалась на диагоналях
@@ -22,33 +21,29 @@ public partial class Enemy : CharacterBody2D
 
     public override void _Ready()
     {
-        PathFollow ??= GetParent() as PathFollow2D;
+        Rotates = false;
+        Loop = false;
 
-        if (PathFollow != null)
-        {
-            PathFollow.Rotates = false;
-            PathFollow.Loop = false;
-        }
         base._Ready();
     }
     public override void _PhysicsProcess(double delta)
     {
-        if (!IsMoving || PathFollow == null)
+        if (!IsMoving)
             return;
 
         float dt = (float)delta;
-        Vector2 prevPos = PathFollow.GlobalPosition;
+        Vector2 prevPos = GlobalPosition;
 
-        PathFollow.Progress += Speed * dt;
+        Progress += Speed * dt;
 
-        Vector2 deltaPos = PathFollow.GlobalPosition - prevPos;
+        Vector2 deltaPos = GlobalPosition - prevPos;
         if (deltaPos.LengthSquared() > 0.0001f)
         {
             UpdateAnimation(deltaPos);
         }
 
         Curve2D curve = GetParentCurve();
-        if (curve != null && PathFollow.Progress >= curve.GetBakedLength())
+        if (curve != null && Progress >= curve.GetBakedLength())
         {
             OnReachedEnd();
         }
@@ -78,7 +73,7 @@ public partial class Enemy : CharacterBody2D
 
     private Curve2D GetParentCurve()
     {
-        if (PathFollow?.GetParent() is Path2D path2D)
+        if (GetParent() is Path2D path2D)
         {
             return path2D.Curve;
         }
