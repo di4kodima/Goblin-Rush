@@ -9,7 +9,7 @@ public partial class Enemy : PathFollow2D
     // Порог, чтобы анимация не дёргалась на диагоналях
     [Export] public float AxisDeadzone = 0.05f;
 
-    public bool IsMoving = true;
+    public bool IsMoving = false;
 
     enum MoveDirection
     {
