@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://caojkdyorkw3a"]
+
+[ext_resource type="Script" uid="uid://c3iin5akmqgeq" path="res://prefabs/TowerPlacer/TowerPlacer.cs" id="1_y3dqj"]
+[ext_resource type="PackedScene" uid="uid://cel4720djxjn1" path="res://prefabs/Tower/TowerPreview.tscn" id="2_13mp4"]
+
+[node name="TowerPlacer" type="Node2D" unique_id=355961226 node_paths=PackedStringArray("GroundLayer", "TowersContainer", "Preview")]
+script = ExtResource("1_y3dqj")
+GroundLayer = NodePath("")
+TowersContainer = NodePath("")
+TowerScene = ExtResource("2_13mp4")
+Preview = NodePath("")
+MaxDistanceFromCenter = 25.0
