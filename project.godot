@@ -15,9 +15,13 @@ run/main_scene="res://Scenes/start_menu.tscn"
 config/features=PackedStringArray("4.7", "C#", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Events="*uid://mdq6u27mjjer"
+Globals="*uid://cmh7kpe2ctaqp"
+
 [display]
 
-window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="keep_width"
 

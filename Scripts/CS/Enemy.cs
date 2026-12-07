@@ -90,6 +90,7 @@ public partial class Enemy : CharacterBody2D
     {
         IsMoving = false;
         // Здесь можно снять HP базы, вызвать сигнал/событие и т.д.
+        Events.Instance?.EmitSignal(Events.SignalName.EnemyReachedBase, this);
         QueueFree();
     }
 }

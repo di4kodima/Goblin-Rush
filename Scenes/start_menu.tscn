@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://2dukbobaj5c7"]
 
 [ext_resource type="Script" uid="uid://bebqbmhcggh2p" path="res://Scripts/CS/StartMenu.cs" id="1_jwbto"]
+[ext_resource type="Script" uid="uid://b30udqmn7lbls" path="res://Scenes/Button.cs" id="2_jgtwh"]
 
 [node name="StartMenu" type="Node2D" unique_id=1512633101]
 script = ExtResource("1_jwbto")
@@ -11,3 +12,4 @@ offset_top = 398.0
 offset_right = 762.0
 offset_bottom = 482.0
 text = "НАЧАТЬ"
+script = ExtResource("2_jgtwh")

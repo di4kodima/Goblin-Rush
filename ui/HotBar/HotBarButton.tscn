@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://kp7q2hxr40bp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vi5r7"]
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+
+[node name="Button" type="Button" unique_id=1413021553]
+custom_minimum_size = Vector2(60, 60)
+theme_override_styles/pressed = SubResource("StyleBoxFlat_vi5r7")
+toggle_mode = true
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1553324792]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1676654081]
+layout_mode = 2
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="." unique_id=223805764]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -15.0
+offset_top = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1

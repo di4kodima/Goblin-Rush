@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bvtvldkpgh5aa"]
+
+[ext_resource type="Script" uid="uid://d4k682weftwpw" path="res://ui/HotBar/HotBar.cs" id="1_dwgog"]
+[ext_resource type="Resource" uid="uid://cat7ju12mdolc" path="res://prefabs/Tower/ArcherTower.tres" id="2_0xj3w"]
+[ext_resource type="PackedScene" uid="uid://kp7q2hxr40bp" path="res://ui/HotBar/HotBarButton.tscn" id="2_dwgog"]
+
+[node name="HotBar" type="FlowContainer" unique_id=1228404661]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -575.0
+offset_top = -675.0
+offset_right = -575.0
+offset_bottom = -627.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+script = ExtResource("1_dwgog")
+Items = [ExtResource("2_0xj3w")]
+
+[node name="Button" parent="." unique_id=1413021553 instance=ExtResource("2_dwgog")]
+layout_mode = 2
+
+[node name="Button2" parent="." unique_id=1670794378 instance=ExtResource("2_dwgog")]
+layout_mode = 2
+
+[node name="Button3" parent="." unique_id=936877459 instance=ExtResource("2_dwgog")]
+layout_mode = 2
+
+[node name="Button4" parent="." unique_id=27704585 instance=ExtResource("2_dwgog")]
+layout_mode = 2
+
+[node name="Button5" parent="." unique_id=637299671 instance=ExtResource("2_dwgog")]
+layout_mode = 2

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://qe372wsen5sf"]
 
 [ext_resource type="Script" uid="uid://cxtsitsrxt7jm" path="res://Scripts/CS/Enemy.cs" id="1_gti1y"]
-[ext_resource type="Texture2D" uid="uid://dnuuakpry3m34" path="res://Assets/Animations/Goblin_front-sheet.png" id="2_4fqf7"]
-[ext_resource type="Texture2D" uid="uid://bbbvt62rctmy" path="res://Assets/Animations/Goblin_left-sheet.png" id="3_m1gwc"]
-[ext_resource type="Texture2D" uid="uid://sw331kl5uwot" path="res://Assets/Animations/Goblin_right-sheet.png" id="4_d1brs"]
-[ext_resource type="Texture2D" uid="uid://mse0oaexalrm" path="res://Assets/Animations/Goblin_back-sheet.png" id="5_6ikya"]
+[ext_resource type="Texture2D" uid="uid://dnuuakpry3m34" path="res://assets/Animations/Goblin_front-sheet.png" id="2_4fqf7"]
+[ext_resource type="Texture2D" uid="uid://bbbvt62rctmy" path="res://assets/Animations/Goblin_left-sheet.png" id="3_m1gwc"]
+[ext_resource type="Texture2D" uid="uid://sw331kl5uwot" path="res://assets/Animations/Goblin_right-sheet.png" id="4_d1brs"]
+[ext_resource type="Texture2D" uid="uid://mse0oaexalrm" path="res://assets/Animations/Goblin_back-sheet.png" id="5_6ikya"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jiv5b"]
 atlas = ExtResource("2_4fqf7")
