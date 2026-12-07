@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://ditkhbkcdmrls"]
+
+[ext_resource type="Script" uid="uid://dem46rs71u8ky" path="res://Scripts/CS/Spawner.cs" id="1_kor3x"]
+
+[node name="Spawner" type="Node2D" unique_id=315382949 node_paths=PackedStringArray("timer")]
+script = ExtResource("1_kor3x")
+timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="." unique_id=1257011700]

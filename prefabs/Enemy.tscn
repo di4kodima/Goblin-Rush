@@ -197,8 +197,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Enemy" type="CharacterBody2D" unique_id=629997530 node_paths=PackedStringArray("AnimSprite")]
+[node name="Enemy" type="PathFollow2D" unique_id=901453590 node_paths=PackedStringArray("PathFollow", "AnimSprite")]
 script = ExtResource("1_gti1y")
+PathFollow = NodePath("")
 AnimSprite = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=991954858]
