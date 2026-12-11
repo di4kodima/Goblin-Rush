@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://drdl6i3anhlt2"]
+
+[ext_resource type="Script" uid="uid://c333qhw33av2n" path="res://prefabs/Player/PlayerCamera.cs" id="1_0udfl"]
+
+[node name="Player" type="Camera2D" unique_id=1527669845]
+zoom = Vector2(2, 2)
+script = ExtResource("1_0udfl")

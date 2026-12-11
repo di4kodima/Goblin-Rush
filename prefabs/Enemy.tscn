@@ -6,6 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://sw331kl5uwot" path="res://assets/Animations/Goblin_right-sheet.png" id="4_d1brs"]
 [ext_resource type="Texture2D" uid="uid://mse0oaexalrm" path="res://assets/Animations/Goblin_back-sheet.png" id="5_6ikya"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_vi5r7"]
+radius = 7.0
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_jiv5b"]
 atlas = ExtResource("2_4fqf7")
 region = Rect2(0, 0, 19, 19)
@@ -197,12 +200,20 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Enemy" type="PathFollow2D" unique_id=901453590 node_paths=PackedStringArray("PathFollow", "AnimSprite")]
+[node name="Enemy" type="PathFollow2D" unique_id=901453590 node_paths=PackedStringArray("AnimSprite") groups=["enemies"]]
 script = ExtResource("1_gti1y")
-PathFollow = NodePath("")
+Speed = 50.0
 AnimSprite = NodePath("AnimatedSprite2D")
 
+[node name="Area2D" type="Area2D" parent="." unique_id=1264754710]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1539810258]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_vi5r7")
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=991954858]
+position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_7myji")
 animation = &"move_up"
 autoplay = "move_right"

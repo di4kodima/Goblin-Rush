@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cel4720djxjn1"]
+
+[ext_resource type="Script" uid="uid://bmvvfmxq6i6o1" path="res://prefabs/Towers/CannonTower/CannonTower.cs" id="1_am0d6"]
+[ext_resource type="PackedScene" uid="uid://4pgodfacssyt" path="res://prefabs/Towers/CannonTower/Projectile/Projectile.tscn" id="2_8ses5"]
+[ext_resource type="Texture2D" uid="uid://brqqvlapm53qs" path="res://assets/ArcherTower.tres" id="2_yufjc"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_twmd7"]
+radius = 100.0
+
+[node name="CannonTower" type="Area2D" unique_id=361768240]
+collision_layer = 0
+script = ExtResource("1_am0d6")
+ProjectileScene = ExtResource("2_8ses5")
+
+[node name="FireZone" type="CollisionShape2D" parent="." unique_id=1732579890]
+shape = SubResource("CircleShape2D_twmd7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=355654628]
+scale = Vector2(0.82500005, 0.82500005)
+texture = ExtResource("2_yufjc")
+
+[node name="ReloadTimer" type="Timer" parent="." unique_id=590707709]
+wait_time = 0.3
+autostart = true

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://4pgodfacssyt"]
+
+[ext_resource type="Script" uid="uid://bx5ld4dux5bck" path="res://prefabs/Towers/CannonTower/Projectile/Projectile.cs" id="1_cf25t"]
+[ext_resource type="Texture2D" uid="uid://bipmf1ijsg8jk" path="res://assets/projectile.png" id="1_xoq4d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vi5r7"]
+radius = 2.0
+
+[sub_resource type="Animation" id="Animation_cf25t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_85ghs"]
+resource_name = "projectile_rotate"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.2831855]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lwsmi"]
+_data = {
+&"RESET": SubResource("Animation_cf25t"),
+&"projectile_rotate": SubResource("Animation_85ghs")
+}
+
+[node name="Projectile" type="CharacterBody2D" unique_id=1142927195]
+collision_layer = 0
+up_direction = Vector2(1, 0)
+script = ExtResource("1_cf25t")
+speed = 500
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1819655561]
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("1_xoq4d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=54957525]
+scale = Vector2(2.165244, 2.165244)
+shape = SubResource("CircleShape2D_vi5r7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1215599382]
+libraries/ = SubResource("AnimationLibrary_lwsmi")
+autoplay = &"projectile_rotate"

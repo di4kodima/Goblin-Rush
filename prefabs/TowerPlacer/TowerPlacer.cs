@@ -3,6 +3,8 @@ using Godot;
 
 public partial class TowerPlacer : Node2D
 {
+	[Export] public Color ValidColor { get; set; } = new(0.3f, 1.0f, 0.3f, 0.6f);
+	[Export] public Color InvalidColor { get; set; } = new(1.0f, 0.3f, 0.3f, 0.6f);
 	[Export] public TileMapLayer GroundLayer { get; set; }
 	[Export] public Node2D TowersContainer { get; set; }
 	[Export] public HotBar HotBar { get; set; }
@@ -11,7 +13,8 @@ public partial class TowerPlacer : Node2D
 	public float MaxDistanceFromCenter { get; set; } = 20f;
 
 	private readonly HashSet<Vector2I> _occupiedCells = new();
-	private TowerPreview _activePreview;
+	private Node2D _activePreview;
+	private Vector2 _lastPreviewPos = new(float.MinValue, float.MinValue);
 
 	public override void _Ready()
 	{
@@ -34,7 +37,7 @@ public partial class TowerPlacer : Node2D
 	{
 		DestroyPreview();
 
-		if (item == null)
+		if (item == null || TowersContainer == null)
 			return;
 
 		PackedScene previewScene = item.PreviewScene ?? item.TowerScene;
@@ -45,21 +48,20 @@ public partial class TowerPlacer : Node2D
 		}
 
 		Node instance = previewScene.Instantiate();
-		if (instance is not TowerPreview preview)
+		if (instance is not Node2D preview)
 		{
-			GD.PushError($"Сцена '{previewScene.ResourcePath}' должна иметь корневой узел типа TowerPreview.");
+			GD.PushError($"Корневой узел сцены '{previewScene.ResourcePath}' должен наследоваться от Node2D.");
 			instance.QueueFree();
 			return;
 		}
 
 		_activePreview = preview;
-		// Заморозка башни, чтобы не стреляла
 		_activePreview.ProcessMode = ProcessModeEnum.Disabled;
+		_activePreview.Visible = false;
 		_activePreview.GlobalPosition = new Vector2(-10000f, -10000f);
-		_activePreview.HidePreview();
+		_lastPreviewPos = new Vector2(float.MinValue, float.MinValue);
 
-		Node parent = TowersContainer ?? throw new System.InvalidOperationException("На сцене отстутствует TowersContainer");
-		parent.AddChild(_activePreview);
+		TowersContainer.AddChild(_activePreview);
 	}
 
 	private void DestroyPreview()
@@ -70,6 +72,7 @@ public partial class TowerPlacer : Node2D
 		}
 
 		_activePreview = null;
+		_lastPreviewPos = new Vector2(float.MinValue, float.MinValue);
 	}
 
 	public override void _UnhandledInput(InputEvent @event)
@@ -95,13 +98,13 @@ public partial class TowerPlacer : Node2D
 
 			if (!hasTile)
 			{
-				_activePreview.HidePreview();
+				HidePreview();
 				return;
 			}
 
 			// Если можем строить, то перемещаем в центр тайлов, иначе - перемещаем вместе с координатами мыши
 			Vector2 previewPos = canPlace ? cellCenterGlobal : globalMouse;
-			_activePreview.Move(previewPos, canPlace);
+			UpdatePreview(previewPos, canPlace);
 		}
 		else if (@event is InputEventMouseButton mouseEvent
 			&& mouseEvent.Pressed
@@ -111,14 +114,39 @@ public partial class TowerPlacer : Node2D
 				return;
 
 			var tower = selectedItem.TowerScene.Instantiate<Node2D>();
+			tower.ProcessMode = ProcessModeEnum.Always;
 			TowersContainer.AddChild(tower);
 			tower.GlobalPosition = cellCenterGlobal;
 
 			_occupiedCells.Add(cell);
 
 			// Передаём центр клетки и актуальный canPlace (теперь false, так как клетка занята)
-			_activePreview.Move(cellCenterGlobal, hasTile && CanPlaceAt(cell));
+			UpdatePreview(cellCenterGlobal, hasTile && CanPlaceAt(cell));
 		}
+	}
+
+	private void UpdatePreview(Vector2 globalPos, bool canPlace)
+	{
+		if (_activePreview == null || !IsInstanceValid(_activePreview))
+			return;
+
+		_activePreview.Visible = true;
+		_activePreview.Modulate = canPlace ? ValidColor : InvalidColor;
+
+		if (_lastPreviewPos.IsEqualApprox(globalPos))
+			return;
+
+		_lastPreviewPos = globalPos;
+		_activePreview.GlobalPosition = globalPos;
+	}
+
+	private void HidePreview()
+	{
+		if (_activePreview == null || !IsInstanceValid(_activePreview))
+			return;
+
+		_activePreview.Visible = false;
+		_lastPreviewPos = new Vector2(float.MinValue, float.MinValue);
 	}
 
 	private bool CanPlaceAt(Vector2I cell)
