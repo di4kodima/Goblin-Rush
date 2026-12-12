@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6kmihkc35g8l"
-path="res://.godot/imported/Environment.png-8551d622dd506035e1cae12cc0574dc0.ctex"
+uid="uid://ctqspm17mx5qu"
+path="res://.godot/imported/Water_LD_anim.png-b5d6554a1d9fc807237fdbdabfdb62a0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Environment.png"
-dest_files=["res://.godot/imported/Environment.png-8551d622dd506035e1cae12cc0574dc0.ctex"]
+source_file="res://assets/Animations/Water_LD_anim.png"
+dest_files=["res://.godot/imported/Water_LD_anim.png-b5d6554a1d9fc807237fdbdabfdb62a0.ctex"]
 
 [params]
 
