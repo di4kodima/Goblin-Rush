@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://cokhw4du58s8g"]
+
+[ext_resource type="Script" uid="uid://cadnmcocy5fmm" path="res://prefabs/Water/Water.cs" id="1_adqdv"]
+[ext_resource type="Texture2D" uid="uid://dlj6os4io5i2s" path="res://assets/Animations/WaterCorner_DR.png" id="2_hblm2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoyji"]
+atlas = ExtResource("2_hblm2")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1fya"]
+atlas = ExtResource("2_hblm2")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlit1"]
+atlas = ExtResource("2_hblm2")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xavf1"]
+atlas = ExtResource("2_hblm2")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vd724"]
+atlas = ExtResource("2_hblm2")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5i47c"]
+atlas = ExtResource("2_hblm2")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h63j2"]
+atlas = ExtResource("2_hblm2")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bp6ql"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoyji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o1fya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlit1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xavf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xavf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xavf1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vd724")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5i47c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h63j2")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="WaterMdAnim" type="Node2D" unique_id=1716454406]
+script = ExtResource("1_adqdv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2100090557]
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_bp6ql")
+autoplay = "default"
+frame_progress = 0.44016856
