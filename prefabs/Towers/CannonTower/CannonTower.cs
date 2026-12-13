@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 
@@ -6,12 +7,16 @@ public partial class CannonTower : Area2D
 	[Export] public PackedScene ProjectileScene { get; set; }
 	[Export] public float Damage { get; set; } = 25f;
 
+	private Sprite2D _cannon;
+
 	private Timer _reloadTimer;
 	private readonly List<Enemy> _targetedEnemies = new();
+	private Enemy _targetEnemy;
 
 	public override void _Ready()
 	{
 		_reloadTimer = GetNodeOrNull<Timer>("ReloadTimer");
+		_cannon = GetNode<Sprite2D>("Cannon");
 
 		if (_reloadTimer != null)
 		{
@@ -33,17 +38,24 @@ public partial class CannonTower : Area2D
 		AreaExited -= OnAreaExited;
 	}
 
+	public override void _Process(double delta)
+	{
+		if (_targetEnemy == null) return;
+		_cannon.LookAt(_targetEnemy.GlobalPosition);
+		_cannon.Rotation += (float)Math.PI / 4;
+	}
+
 	private void OnReloadTimerTimeout()
 	{
-		Enemy target = GetNextValidTarget();
-		if (target == null)
+		_targetEnemy = GetNextValidTarget();
+		if (_targetEnemy == null)
 			return;
 
-		Vector2 targetPos = target is Node2D target2D ? target2D.GlobalPosition : GlobalPosition;
-		Vector2 spawnPos = GlobalPosition - new Vector2(16, 0) + targetPos.Normalized() * 8;
+		Vector2 targetPos = _targetEnemy is Node2D target2D ? target2D.GlobalPosition : GlobalPosition;
+		Vector2 spawnPos = _cannon.GlobalPosition + targetPos.Normalized() * 8;
 		float angle = (targetPos - spawnPos).Angle();
 
-		SpawnProjectile(spawnPos, angle, target.GlobalPosition);
+		SpawnProjectile(spawnPos, angle, _targetEnemy.GlobalPosition);
 	}
 
 	private Enemy GetNextValidTarget()

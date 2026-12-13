@@ -157,7 +157,7 @@ curve = SubResource("Curve2D_6mi8o")
 [node name="Enemy" parent="Path2D" unique_id=901453590 instance=ExtResource("4_u7uub")]
 position = Vector2(-16, 160)
 rotates = false
-Speed = 200.0
+Speed = 80.0
 
 [node name="TowerPlacer" parent="." unique_id=355961226 node_paths=PackedStringArray("GroundLayer", "TowersContainer", "HotBar") instance=ExtResource("4_6mi8o")]
 GroundLayer = NodePath("../Map")
