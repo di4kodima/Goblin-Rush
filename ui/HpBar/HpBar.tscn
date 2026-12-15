@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dl5nwwhbu85hl"]
+
+[ext_resource type="Shader" uid="uid://c5ebdmewvb1wm" path="res://ui/HpBar/HpBar.gdshader" id="1_jxc4e"]
+[ext_resource type="Script" uid="uid://hhb0taqi4hr0" path="res://ui/HpBar/HpBar.cs" id="2_yljse"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vi5r7"]
+shader = ExtResource("1_jxc4e")
+shader_parameter/progress = 1.0
+shader_parameter/progress_tail = 1.0
+shader_parameter/tail_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vi5r7"]
+bg_color = Color(0.8, 0, 0, 1)
+
+[node name="HpBar" type="PanelContainer" unique_id=735026453]
+material = SubResource("ShaderMaterial_vi5r7")
+offset_right = 109.0
+offset_bottom = 13.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vi5r7")
+script = ExtResource("2_yljse")
+Value = 100.0

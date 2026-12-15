@@ -1,18 +1,17 @@
-using System;
 using Godot;
 
 public partial class Projectile : CharacterBody2D
 {
 	private Vector2 _direction;
-	private Vector2 _target;
+	private Enemy _target;
 	private float _distanceToTarget = float.MaxValue;
 
 	[Export]
-	public int speed;
+	public int Speed;
 
 	private Sprite2D _texture;
 
-	public void setup(Vector2 position, float direction, Vector2 target)
+	public void setup(Vector2 position, float direction, Enemy target)
 	{
 		GlobalPosition = position;
 		_direction = Vector2.Right.Rotated(direction);
@@ -29,10 +28,14 @@ public partial class Projectile : CharacterBody2D
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{
-		GlobalPosition += _direction * (float)delta * speed;
+		GlobalPosition += _direction * (float)delta * Speed;
 
-		float newDistanceToTarget = (_target - GlobalPosition).Length();
-		if (newDistanceToTarget > _distanceToTarget) QueueFree();
+		float newDistanceToTarget = (_target.GlobalPosition - GlobalPosition).Length();
+		if (newDistanceToTarget > _distanceToTarget)
+		{
+			QueueFree();
+			_target.DealDamage(20);
+		}
 		_distanceToTarget = newDistanceToTarget;
 	}
 }

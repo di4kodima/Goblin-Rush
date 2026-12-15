@@ -40,7 +40,11 @@ public partial class CannonTower : Area2D
 
 	public override void _Process(double delta)
 	{
-		if (_targetEnemy == null) return;
+		if (_targetEnemy == null || !IsInstanceValid(_targetEnemy) || !_targetEnemy.IsInsideTree())
+		{
+			_targetEnemy = null;
+			return;
+		}
 		_cannon.LookAt(_targetEnemy.GlobalPosition);
 		_cannon.Rotation += (float)Math.PI / 4;
 	}
@@ -52,10 +56,11 @@ public partial class CannonTower : Area2D
 			return;
 
 		Vector2 targetPos = _targetEnemy is Node2D target2D ? target2D.GlobalPosition : GlobalPosition;
+		targetPos += _targetEnemy.MoveDirection * _targetEnemy.Speed / 500;
 		Vector2 spawnPos = _cannon.GlobalPosition + targetPos.Normalized() * 8;
 		float angle = (targetPos - spawnPos).Angle();
 
-		SpawnProjectile(spawnPos, angle, _targetEnemy.GlobalPosition);
+		SpawnProjectile(spawnPos, angle, _targetEnemy);
 	}
 
 	private Enemy GetNextValidTarget()
@@ -75,7 +80,7 @@ public partial class CannonTower : Area2D
 		return null;
 	}
 
-	private void SpawnProjectile(Vector2 spawnPos, float angle, Vector2 target)
+	private void SpawnProjectile(Vector2 spawnPos, float angle, Enemy target)
 	{
 		if (ProjectileScene == null)
 			return;
