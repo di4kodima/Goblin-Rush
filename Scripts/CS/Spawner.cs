@@ -31,11 +31,11 @@ public partial class Spawner : Node2D
         Wave wave = Waves[waveIndex];
         foreach (var enemyData in wave.EnemyList)
         {
-            for (int i = 0; i < enemyData.count; i++) 
+            for (int i = 0; i < enemyData.count; i++)
             {
                 Enemy enemy = GetNode(enemyData.enemy).Duplicate() as Enemy;
                 Path2D path = GetNode(enemyData.Path2D) as Path2D;
-                
+
                 WaveEnemies.Add(enemy);
 
                 enemy.Position = path.Curve.GetPointPosition(0);
@@ -50,7 +50,7 @@ public partial class Spawner : Node2D
 
     private void OnTimerTimeout()
     {
-        if (WaveEnemies.Count == 0) 
+        if (WaveEnemies.Count == 0)
         {
             timer.Stop();
             return;
@@ -58,7 +58,7 @@ public partial class Spawner : Node2D
 
         Enemy enemy = WaveEnemies[0];
 
-        enemy.IsMoving = true;
+        enemy.MoveComponent.IsStatic = true;
 
         WaveEnemies.Remove(enemy);
 

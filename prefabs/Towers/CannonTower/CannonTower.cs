@@ -56,7 +56,7 @@ public partial class CannonTower : Area2D
 			return;
 
 		Vector2 targetPos = _targetEnemy is Node2D target2D ? target2D.GlobalPosition : GlobalPosition;
-		targetPos += _targetEnemy.MoveDirection * _targetEnemy.Speed / 500;
+		// targetPos += _targetEnemy.MoveDirection * _targetEnemy.Speed / 500;
 		Vector2 spawnPos = _cannon.GlobalPosition + targetPos.Normalized() * 8;
 		float angle = (targetPos - spawnPos).Angle();
 

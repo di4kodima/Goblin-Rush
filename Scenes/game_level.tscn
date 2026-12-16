@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c6kmihkc35g8l" path="res://assets/Animations/Environment.png" id="4_5x8s8"]
 [ext_resource type="PackedScene" uid="uid://caojkdyorkw3a" path="res://prefabs/TowerPlacer/TowerPlacer.tscn" id="4_6mi8o"]
 [ext_resource type="PackedScene" uid="uid://cokhw4du58s8g" path="res://prefabs/Water/WaterCorner_DL.tscn" id="4_faur3"]
-[ext_resource type="PackedScene" uid="uid://qe372wsen5sf" path="res://prefabs/Enemy.tscn" id="4_u7uub"]
+[ext_resource type="PackedScene" uid="uid://qe372wsen5sf" path="res://prefabs/Enemy/Enemy.tscn" id="4_u7uub"]
 [ext_resource type="PackedScene" uid="uid://b7k1wmu4u00d4" path="res://prefabs/Water/Water_MC_anim.tscn" id="4_w0fld"]
 [ext_resource type="PackedScene" uid="uid://7xpufjkgv5m4" path="res://prefabs/Water/WaterCorner_DR.tscn" id="5_5yh0p"]
 [ext_resource type="PackedScene" uid="uid://buuh4tadwh8if" path="res://prefabs/Water/Water_LD_anim.tscn" id="5_rn1up"]
@@ -20,6 +20,9 @@
 [ext_resource type="PackedScene" uid="uid://bew8jbgnxtev3" path="res://prefabs/Water/Water_TR_anim.tscn" id="9_acj1n"]
 [ext_resource type="PackedScene" uid="uid://0k302edovdgw" path="res://prefabs/Water/Water_ML_anim.tscn" id="10_oq34n"]
 [ext_resource type="PackedScene" uid="uid://dwtqn3v22tt6f" path="res://prefabs/Water/Water_MR_anim.tscn" id="11_nbrg5"]
+[ext_resource type="PackedScene" uid="uid://ditkhbkcdmrls" path="res://prefabs/spawner.tscn" id="18_t3xx2"]
+[ext_resource type="Script" uid="uid://d0n5a4icqjc4r" path="res://Scripts/CS/Wave.cs" id="19_4ilpx"]
+[ext_resource type="Script" uid="uid://btm0edfuwgqoq" path="res://Scripts/CS/WaveEnemyData.cs" id="20_b78im"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_w0fld"]
 scenes/1/scene = ExtResource("3_g3g87")
@@ -129,6 +132,19 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/1 = SubResource("TileSetAtlasSource_g3g87")
 
+[sub_resource type="Resource" id="Resource_04c87"]
+script = ExtResource("20_b78im")
+enemy = NodePath("../Path2D/Enemy")
+Path2D = NodePath("../Path2D")
+count = 10
+metadata/_custom_type_script = "uid://btm0edfuwgqoq"
+
+[sub_resource type="Resource" id="Resource_hskus"]
+script = ExtResource("19_4ilpx")
+EnemyList = Array[Object]([SubResource("Resource_04c87")])
+SpawnTime = 20.0
+metadata/_custom_type_script = "uid://d0n5a4icqjc4r"
+
 [sub_resource type="Curve2D" id="Curve2D_6mi8o"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, -16, 160, 0, 0, 0, 0, 416, 160, 0, 0, 0, 0, 416, 233.14285, 0, 0, 0, 0, 800, 233.14285, 0, 0, 0, 0, 800, 525.71436, 0, 0, 0, 0, 1056, 525.71436, 0, 0, 0, 0, 1056, 818.28577, 0, 0, 0, 0, 1824, 818.28577, 0, 0, 0, 0, 1824, 1184, 0, 0, 0, 0, 2080, 1184, 0, 0, 0, 0, 2080, 452.57144)
@@ -149,15 +165,17 @@ tile_set = SubResource("TileSet_vi5r7")
 tile_map_data = PackedByteArray("AAAAAAEAAQAEAAAAAAACAAEAAQACAAAAAAAEAAAAAQACAAAAAAAFAAAAAQAAAAAAAAALAAIAAQACAAAAAAAMAAIAAQACAAAAAAANAAQAAQAAAAAAAAABAAYAAQAAAAAAAAAGAAcAAQAEAAAAAAAJAAcAAQAAAAAAAAAJAAgAAQACAAAAAAALAAcAAQACAAAAAAAGAAwAAQACAAAAAAAJAA0AAQACAAAAAAANAA4AAQACAAAAAAAOAAoAAQAAAAAAAAASAAwAAQAAAAAAAAATAAwAAQAAAAAAAAAUAAkAAQACAAAAAAAUAA4AAQAAAAAAAAAWAAwAAQAEAAAAAAATAAQAAQAEAAAAAAATAAUAAQAEAAAAAAAYAAQAAQAEAAAAAAAaAAUAAQAAAAAAAAAeAAUAAQAAAAAAAAAhAAQAAQAAAAAAAAAiAAUAAQAAAAAAAAAjAAQAAQAAAAAAAAAjAAYAAQACAAAAAAAkAAUAAQAEAAAAAAAaAAoAAQAAAAAAAAAdAAoAAQACAAAAAAAgAAoAAQACAAAAAAAhAAcAAQAEAAAAAAApAAgAAQAEAAAAAAAXABAAAQACAAAAAAAbABAAAQAAAAAAAAAbABEAAQAAAAAAAAAbABIAAQAEAAAAAAAbABcAAQAAAAAAAAAcABIAAQAAAAAAAAAdABUAAQAEAAAAAAAeABEAAQACAAAAAAAkABYAAQAAAAAAAAAlABIAAQAEAAAAAAAmABAAAQACAAAAAAAmABQAAQAEAAAAAAAnABAAAQACAAAAAAAnABIAAQAEAAAAAAAqAA4AAQAAAAAAAAAqAA8AAQAEAAAAAAAqABQAAQAEAAAAAAAsABEAAQAAAAAAAAAsABIAAQAEAAAAAAAeABgAAQAAAAAAAAAgABkAAQAAAAAAAAAhABkAAQAEAAAAAAAlABoAAQAAAAAAAAApABgAAQAAAAAAAAApABoAAQACAAAAAAAsABgAAQAEAAAAAAAtABgAAQACAAAAAAAvABkAAQACAAAAAAAyAB0AAQAAAAAAAAAzABkAAQAEAAAAAAAzAB0AAQACAAAAAAA1ABwAAQACAAAAAAA2AB0AAQAEAAAAAAA3ABsAAQACAAAAAAAuABUAAQAAAAAAAAAxABIAAQAAAAAAAAAxABUAAQAEAAAAAAAzABQAAQACAAAAAAAzABUAAQAAAAAAAAA0ABMAAQACAAAAAAA1ABUAAQACAAAAAAA6ABQAAQACAAAAAAA7ABQAAQACAAAAAAA2AA8AAQACAAAAAAA3ABEAAQACAAAAAAA5AA8AAQACAAAAAAA7AA4AAQAEAAAAAAA8AA8AAQAAAAAAAAA8ABAAAQAAAAAAAAA9ABEAAQAEAAAAAAA6AB4AAQAAAAAAAAA7AB0AAQAEAAAAAAA7ABkAAQAAAAAAAAA0ACAAAQACAAAAAAA4ACEAAQAAAAAAAAA8ACEAAQAAAAAAAAA9ACEAAQACAAAAAAA+ACEAAQAEAAAAAAA+ACIAAQACAAAAAABEACMAAQACAAAAAABDACEAAQAAAAAAAABFAB4AAQACAAAAAABGAB4AAQAAAAAAAABGACAAAQAAAAAAAABCABQAAQACAAAAAABCABUAAQACAAAAAABDABUAAQAAAAAAAABDABcAAQACAAAAAABCABkAAQAAAAAAAABCABoAAQAAAAAAAABCABwAAQACAAAAAABCAA4AAQAAAAAAAABCABAAAQACAAAAAABDAAsAAQAAAAAAAABDABAAAQACAAAAAABEAAgAAQACAAAAAABEABAAAQACAAAAAABFAA0AAQAAAAAAAABHABEAAQACAAAAAAA2AAoAAQACAAAAAAA4AAwAAQAAAAAAAAA6AAoAAQACAAAAAAA6AAwAAQAAAAAAAAA7AAgAAQACAAAAAAA+AAgAAQAAAAAAAAA/AAgAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_twmd7")
 
+[node name="Spawner" parent="." unique_id=315382949 instance=ExtResource("18_t3xx2")]
+Waves = Array[ExtResource("19_4ilpx")]([SubResource("Resource_hskus")])
+
 [node name="Path2D" type="Path2D" parent="." unique_id=622226667]
 position = Vector2(0, 20)
 scale = Vector2(1, 0.875)
 curve = SubResource("Curve2D_6mi8o")
 
 [node name="Enemy" parent="Path2D" unique_id=901453590 instance=ExtResource("4_u7uub")]
-position = Vector2(-16, 160)
+position = Vector2(-176.00002, 105.14284)
 rotates = false
-Speed = 80.0
 
 [node name="TowerPlacer" parent="." unique_id=355961226 node_paths=PackedStringArray("GroundLayer", "TowersContainer", "HotBar") instance=ExtResource("4_6mi8o")]
 GroundLayer = NodePath("../Map")

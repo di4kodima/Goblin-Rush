@@ -3,10 +3,10 @@ using System;
 [Tool]
 public partial class HpBar : PanelContainer
 {
-	const float ANIMATION_DURATION = 0.3f;
-
+	[Export(PropertyHint.Range, "0,1,")] float ANIMATION_DURATION = 0.3f;
 	[Export] float min_value = 0.0f;
 	[Export] float max_value = 100.0f;
+	[Export] bool isAnim = true;
 	private float _value = 0.0f;
 
 	ShaderMaterial progress_shader;
@@ -37,12 +37,12 @@ public partial class HpBar : PanelContainer
 	{
 		float progress = _value / (max_value - min_value);
 
-		if (direction < 0)
+		if (direction < 0 && isAnim)
 		{
 			GetTween().TweenProperty(progress_shader, "shader_parameter/progress_tail", progress, ANIMATION_DURATION);
 			progress_shader.SetShaderParameter("progress", progress);
 		}
-		else if (direction > 0)
+		else if (direction > 0 && isAnim)
 		{
 			GetTween().TweenProperty(progress_shader, "shader_parameter/progress", progress, ANIMATION_DURATION);
 			progress_shader.SetShaderParameter("progress_tail", progress);

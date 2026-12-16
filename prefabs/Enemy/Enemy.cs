@@ -4,16 +4,16 @@ using System;
 public partial class Enemy : PathFollow2D
 {
     [Export] private float _hp = 100;
-    [Export] public float Speed = 120.0f;
     [Export] public AnimatedSprite2D AnimSprite;
 
     // Порог, чтобы анимация не дёргалась на диагоналях
     [Export] public float AxisDeadzone = 0.05f;
     private HpBar _hpBar;
-
-    public bool IsMoving = true;
-
-    public Vector2 MoveDirection;
+    private MoveComponent _moveComponent;
+    public MoveComponent MoveComponent
+    {
+        get => _moveComponent;
+    }
 
     public override void _Ready()
     {
@@ -21,29 +21,22 @@ public partial class Enemy : PathFollow2D
         Loop = false;
 
         _hpBar = GetNode<HpBar>("HpBar");
-        base._Ready();
+        _moveComponent = GetNode<MoveComponent>("MoveComponent");
+        _moveComponent.OnReachedEnd += OnReachedEnd;
     }
+
+    public override void _ExitTree()
+    {
+        _moveComponent.OnReachedEnd -= OnReachedEnd;
+    }
+
+
     public override void _PhysicsProcess(double delta)
     {
-        if (!IsMoving)
-            return;
-
-        float dt = (float)delta;
-        Vector2 prevPos = GlobalPosition;
-
-        Progress += Speed * dt;
-
-        Vector2 deltaPos = GlobalPosition - prevPos;
+        Vector2 deltaPos = _moveComponent.DeltaPos;
         if (deltaPos.LengthSquared() > 0.0001f)
         {
-            MoveDirection = deltaPos.Normalized();
             UpdateAnimation(deltaPos);
-        }
-
-        Curve2D curve = GetParentCurve();
-        if (curve != null && Progress >= curve.GetBakedLength())
-        {
-            OnReachedEnd();
         }
     }
 
@@ -69,21 +62,10 @@ public partial class Enemy : PathFollow2D
         return dir.Y > 0.0f ? "move_down" : "move_up";
     }
 
-    private Curve2D GetParentCurve()
-    {
-        if (GetParent() is Path2D path2D)
-        {
-            return path2D.Curve;
-        }
-
-        return null;
-    }
-
     protected virtual void OnReachedEnd()
     {
-        IsMoving = false;
         // Здесь можно снять HP базы, вызвать сигнал/событие и т.д.
-        Events.Instance?.EmitSignal(Events.SignalName.EnemyReachedBase, this);
+        Events.Instance.EmitSignal(Events.SignalName.EnemyReachedBase, this);
         QueueFree();
     }
 
