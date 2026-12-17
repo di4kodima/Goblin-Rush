@@ -203,13 +203,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6qi3m"]
-resource_local_to_scene = true
-shader = ExtResource("7_6qi3m")
-shader_parameter/progress = 1.0
-shader_parameter/progress_tail = 1.0
-shader_parameter/tail_color = Color(1, 1, 1, 1)
-
 [node name="Enemy" type="PathFollow2D" unique_id=901453590 node_paths=PackedStringArray("AnimSprite") groups=["enemies"]]
 scale = Vector2(2.2399986, 2.2399986)
 script = ExtResource("1_hskus")
