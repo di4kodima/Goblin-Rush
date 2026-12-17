@@ -9,6 +9,12 @@ public partial class Events : Node
 		Instance = this;
 	}
 
+	public override void _ExitTree()
+	{
+		Instance = null;
+	}
+
+
 	[Signal]
 	public delegate void EnemyReachedBaseEventHandler(Enemy enemy);
 }
