@@ -7,6 +7,14 @@
       "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\spawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\wave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\wave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\waveenemydata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\waveenemydata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\AppData\\Local\\Temp\\VSGeneratedDocuments\\f53ac5ab-9682-700a-2f7f-a83948972206\\Wave_ScriptSerialization.generated.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -17,16 +25,8 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Scenes\\TimeTicker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\waveenemydata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\waveenemydata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\wave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\wave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\Enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Scripts\\CS\\Enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\towerscene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -52,31 +52,28 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:1:0:{e8b06f52-6d01-11d2-aa7d-00c04f990343}"
             },
             {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
-            },
-            {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 2,
               "Title": "WaveEnemyData.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\WaveEnemyData.cs",
               "RelativeDocumentMoniker": "Scripts\\CS\\WaveEnemyData.cs",
               "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\WaveEnemyData.cs",
               "RelativeToolTip": "Scripts\\CS\\WaveEnemyData.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T09:02:15.509Z"
+              "WhenOpened": "2026-12-06T09:02:15.509Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 1,
               "Title": "Wave.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\Wave.cs",
               "RelativeDocumentMoniker": "Scripts\\CS\\Wave.cs",
@@ -84,7 +81,8 @@
               "RelativeToolTip": "Scripts\\CS\\Wave.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-06T08:42:40.602Z"
+              "WhenOpened": "2026-12-06T08:42:40.602Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -94,7 +92,7 @@
               "RelativeDocumentMoniker": "Scripts\\CS\\Spawner.cs",
               "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\Spawner.cs",
               "RelativeToolTip": "Scripts\\CS\\Spawner.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAAACgAAAAVAAAAAAAAAA==",
+              "ViewState": "AgIAACUAAAAAAAAAAAAkwD0AAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-05T20:15:50.36Z",
               "EditorCaption": ""
@@ -125,7 +123,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "Wave_ScriptSerialization.generated.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\AppData\\Local\\Temp\\VSGeneratedDocuments\\f53ac5ab-9682-700a-2f7f-a83948972206\\Wave_ScriptSerialization.generated.cs",
               "RelativeDocumentMoniker": "..\\..\\AppData\\Local\\Temp\\VSGeneratedDocuments\\f53ac5ab-9682-700a-2f7f-a83948972206\\Wave_ScriptSerialization.generated.cs",
@@ -149,7 +147,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "Wave_ScriptSignals.generated.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\AppData\\Local\\Temp\\VSGeneratedDocuments\\7b895fbd-0a24-b962-06df-4e66dcc3bd82\\Wave_ScriptSignals.generated.cs",
               "RelativeDocumentMoniker": "..\\..\\AppData\\Local\\Temp\\VSGeneratedDocuments\\7b895fbd-0a24-b962-06df-4e66dcc3bd82\\Wave_ScriptSignals.generated.cs",
@@ -173,7 +171,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "TimeTicker.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scenes\\TimeTicker.cs",
               "RelativeDocumentMoniker": "Scenes\\TimeTicker.cs",

@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="TowerItem" format=3 uid="uid://cat7ju12mdolc"]
 
-[ext_resource type="Texture2D" uid="uid://duskc4m14lhks" path="res://assets/CannonTower.png" id="1_oss5o"]
-[ext_resource type="PackedScene" uid="uid://cel4720djxjn1" path="res://prefabs/Towers/CannonTower/CannonTower.tscn" id="2_i6cqc"]
-[ext_resource type="Script" uid="uid://m1c66stccn5b" path="res://prefabs/Towers/TowerItem.cs" id="3_8nxr7"]
+[ext_resource type="Texture2D" uid="uid://duskc4m14lhks" path="res://Assets/CannonTower.png" id="1_oss5o"]
+[ext_resource type="PackedScene" uid="uid://cel4720djxjn1" path="res://Prefabs/Towers/CannonTower/CannonTower.tscn" id="2_i6cqc"]
+[ext_resource type="Script" uid="uid://m1c66stccn5b" path="res://Prefabs/Towers/TowerItem.cs" id="3_8nxr7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7g1cb"]
 atlas = ExtResource("1_oss5o")

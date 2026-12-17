@@ -5,7 +5,7 @@ using System;
 public partial class WaveEnemyData : Resource
 {
     [Export]
-    public NodePath enemy;
+    public PackedScene enemy;
     [Export]
     public Godot.NodePath Path2D;
     [Export]

@@ -33,7 +33,7 @@ public partial class Spawner : Node2D
         {
             for (int i = 0; i < enemyData.count; i++)
             {
-                Enemy enemy = GetNode(enemyData.enemy).Duplicate() as Enemy;
+                Enemy enemy = enemyData.enemy.Instantiate()  as Enemy;
                 Path2D path = GetNode(enemyData.Path2D) as Path2D;
 
                 WaveEnemies.Add(enemy);

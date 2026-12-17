@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://w45j3mx6rkrg"]
+
+[sub_resource type="Gradient" id="Gradient_7jhxp"]
+offsets = PackedFloat32Array(0, 0.69762844, 1)
+colors = PackedColorArray(0, 0, 0, 0, 0.8359684, 0.8359684, 0.8359684, 0.8359684, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ikwxm"]
+noise_type = 4
+frequency = 0.0266
+offset = Vector3(-1000, 0, 0)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_7myji"]
+width = 4096
+height = 4096
+noise = SubResource("FastNoiseLite_ikwxm")
+color_ramp = SubResource("Gradient_7jhxp")
+normalize = false
+
+[sub_resource type="Animation" id="Animation_vi8y8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:noise:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1000, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f7cmv"]
+resource_name = "new_animation"
+length = 100.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture:noise:offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 100),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1000, 0, 0), Vector3(1000, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mehiu"]
+_data = {
+&"RESET": SubResource("Animation_vi8y8"),
+&"new_animation": SubResource("Animation_f7cmv")
+}
+
+[node name="Sprite2D" type="Sprite2D" unique_id=902312215]
+texture = SubResource("NoiseTexture2D_7myji")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=263398283]
+libraries/ = SubResource("AnimationLibrary_mehiu")
+autoplay = &"new_animation"
