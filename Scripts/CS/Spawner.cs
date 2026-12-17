@@ -38,6 +38,7 @@ public partial class Spawner : Node2D
 
                 WaveEnemies.Add(enemy);
 
+                enemy.Visible = false;
                 enemy.Position = path.Curve.GetPointPosition(0);
 
                 path.AddChild(enemy);
@@ -58,7 +59,8 @@ public partial class Spawner : Node2D
 
         Enemy enemy = WaveEnemies[0];
 
-        enemy.MoveComponent.IsStatic = true;
+        enemy.Visible = true;
+        enemy.MoveComponent.IsStatic = false;
 
         WaveEnemies.Remove(enemy);
 
