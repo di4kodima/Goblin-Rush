@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://qe372wsen5sf"]
 
-[ext_resource type="Script" uid="uid://cxtsitsrxt7jm" path="res://prefabs/Enemy/Enemy.cs" id="1_hskus"]
-[ext_resource type="Texture2D" uid="uid://dnuuakpry3m34" path="res://assets/Animations/Goblin_front-sheet.png" id="2_4fqf7"]
-[ext_resource type="Texture2D" uid="uid://bbbvt62rctmy" path="res://assets/Animations/Goblin_left-sheet.png" id="3_m1gwc"]
-[ext_resource type="Texture2D" uid="uid://sw331kl5uwot" path="res://assets/Animations/Goblin_right-sheet.png" id="4_d1brs"]
-[ext_resource type="Texture2D" uid="uid://mse0oaexalrm" path="res://assets/Animations/Goblin_back-sheet.png" id="5_6ikya"]
+[ext_resource type="Script" uid="uid://cxtsitsrxt7jm" path="res://Prefabs/Enemy/Enemy.cs" id="1_hskus"]
+[ext_resource type="Texture2D" uid="uid://dnuuakpry3m34" path="res://Assets/Animations/Goblin_front-sheet.png" id="2_4fqf7"]
+[ext_resource type="Texture2D" uid="uid://bbbvt62rctmy" path="res://Assets/Animations/Goblin_left-sheet.png" id="3_m1gwc"]
+[ext_resource type="Texture2D" uid="uid://sw331kl5uwot" path="res://Assets/Animations/Goblin_right-sheet.png" id="4_d1brs"]
+[ext_resource type="Texture2D" uid="uid://mse0oaexalrm" path="res://Assets/Animations/Goblin_back-sheet.png" id="5_6ikya"]
 [ext_resource type="PackedScene" uid="uid://dl5nwwhbu85hl" path="res://ui/HpBar/HpBar.tscn" id="6_oovrp"]
-[ext_resource type="Script" uid="uid://dr1adhko41rs8" path="res://prefabs/Enemy/MoveComponent.cs" id="7_04c87"]
+[ext_resource type="Script" uid="uid://dr1adhko41rs8" path="res://Prefabs/Enemy/MoveComponent.cs" id="7_04c87"]
+[ext_resource type="Shader" uid="uid://c5ebdmewvb1wm" path="res://ui/HpBar/HpBar.gdshader" id="7_6qi3m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vi5r7"]
 radius = 7.0
@@ -202,6 +203,13 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6qi3m"]
+resource_local_to_scene = true
+shader = ExtResource("7_6qi3m")
+shader_parameter/progress = 1.0
+shader_parameter/progress_tail = 1.0
+shader_parameter/tail_color = Color(1, 1, 1, 1)
+
 [node name="Enemy" type="PathFollow2D" unique_id=901453590 node_paths=PackedStringArray("AnimSprite") groups=["enemies"]]
 scale = Vector2(2.2399986, 2.2399986)
 script = ExtResource("1_hskus")
@@ -221,6 +229,7 @@ animation = &"move_up"
 autoplay = "move_right"
 
 [node name="HpBar" parent="." unique_id=735026453 instance=ExtResource("6_oovrp")]
+material = SubResource("ShaderMaterial_6qi3m")
 offset_left = -8.928577
 offset_top = -13.839294
 offset_right = 9.0219
@@ -231,3 +240,4 @@ ANIMATION_DURATION = 0.1
 script = ExtResource("7_04c87")
 _actor = NodePath("..")
 _speed = 547
+IsStatic = true

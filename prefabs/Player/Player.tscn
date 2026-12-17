@@ -1,7 +1,17 @@
 [gd_scene format=3 uid="uid://drdl6i3anhlt2"]
 
+[ext_resource type="Script" uid="uid://2rh0jdxya03h" path="res://prefabs/Player/Player.cs" id="1_0gld8"]
 [ext_resource type="Script" uid="uid://c333qhw33av2n" path="res://prefabs/Player/PlayerCamera.cs" id="1_0udfl"]
+[ext_resource type="Script" uid="uid://hlm3od5m8hxm" path="res://prefabs/Player/Wallet.cs" id="2_0udfl"]
 
-[node name="Player" type="Camera2D" unique_id=1527669845]
+[node name="Player" type="Node" unique_id=881296179]
+script = ExtResource("1_0gld8")
+Hp = 3
+
+[node name="PlayerCamera" type="Camera2D" parent="." unique_id=750499294]
 zoom = Vector2(2, 2)
 script = ExtResource("1_0udfl")
+
+[node name="Wallet" type="Node" parent="." unique_id=71564357]
+script = ExtResource("2_0udfl")
+StartMoney = 100

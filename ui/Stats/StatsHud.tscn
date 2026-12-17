@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://drk2x2xe3swir"]
+
+[ext_resource type="Texture2D" uid="uid://ditifktw7jvmj" path="res://assets/pngegg.png" id="1_7g1cb"]
+[ext_resource type="Script" uid="uid://c0sjqabugc6sf" path="res://ui/Stats/StatsHud.cs" id="1_ukmig"]
+[ext_resource type="Texture2D" uid="uid://d3u872jjkkypi" path="res://assets/hearth.png" id="2_yuqlp"]
+
+[node name="CoinsHud" type="MarginContainer" unique_id=890980479]
+offset_right = 65.0
+offset_bottom = 45.0
+theme_override_constants/margin_right = 5
+script = ExtResource("1_ukmig")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=152545445]
+layout_mode = 2
+
+[node name="HpContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=882648305]
+custom_maximum_size = Vector2(-1, 45)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/HpContainer" unique_id=941979600]
+layout_mode = 2
+texture = ExtResource("2_yuqlp")
+expand_mode = 2
+
+[node name="HpLabel" type="Label" parent="VBoxContainer/HpContainer" unique_id=1544762871]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "0"
+
+[node name="CoinsContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1630345289]
+custom_maximum_size = Vector2(-1, 45)
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer/CoinsContainer" unique_id=879356906]
+layout_mode = 2
+texture = ExtResource("1_7g1cb")
+expand_mode = 2
+
+[node name="CoinsLabel" type="Label" parent="VBoxContainer/CoinsContainer" unique_id=1653125911]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "0"
