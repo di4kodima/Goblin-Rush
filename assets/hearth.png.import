@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d3u872jjkkypi"
-path="res://.godot/imported/hearth.png-c9eb82ed9300ff9cae2314a5205624e0.ctex"
+path="res://.godot/imported/hearth.png-d86416e5e3bca58221146a188ec62378.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/hearth.png"
-dest_files=["res://.godot/imported/hearth.png-c9eb82ed9300ff9cae2314a5205624e0.ctex"]
+source_file="res://assets/hearth.png"
+dest_files=["res://.godot/imported/hearth.png-d86416e5e3bca58221146a188ec62378.ctex"]
 
 [params]
 
