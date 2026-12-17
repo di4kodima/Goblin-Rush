@@ -3,16 +3,21 @@ using System;
 
 public partial class Enemy : PathFollow2D
 {
-    [Export] private float _hp = 100;
     [Export] public AnimatedSprite2D AnimSprite;
 
     // Порог, чтобы анимация не дёргалась на диагоналях
     [Export] public float AxisDeadzone = 0.05f;
-    private HpBar _hpBar;
+
     private MoveComponent _moveComponent;
     public MoveComponent MoveComponent
     {
         get => _moveComponent;
+    }
+
+    private HealthComponent _healthComponent;
+    public HealthComponent HealthComponent
+    {
+        get => _healthComponent;
     }
 
     public override void _Ready()
@@ -20,9 +25,10 @@ public partial class Enemy : PathFollow2D
         Rotates = false;
         Loop = false;
 
-        _hpBar = GetNode<HpBar>("HpBar");
         _moveComponent = GetNode<MoveComponent>("MoveComponent");
+        _healthComponent = GetNode<HealthComponent>("HealthComponent");
         _moveComponent.OnReachedEnd += OnReachedEnd;
+        _healthComponent.HpDownToZero += OnHpEnded;
     }
 
     public override void _ExitTree()
@@ -69,10 +75,8 @@ public partial class Enemy : PathFollow2D
         QueueFree();
     }
 
-    public void DealDamage(float damage)
+    protected virtual void OnHpEnded()
     {
-        _hp -= damage;
-        if (_hp <= 0) QueueFree();
-        _hpBar.Value = _hp;
+        QueueFree();
     }
 }

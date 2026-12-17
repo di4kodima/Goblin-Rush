@@ -14,4 +14,4 @@ script = ExtResource("1_0udfl")
 
 [node name="Wallet" type="Node" parent="." unique_id=71564357]
 script = ExtResource("2_0udfl")
-StartMoney = 100
+StartMoney = 1063

@@ -91,7 +91,7 @@ public partial class TowerPlacer : Node2D
 
 		float distanceFromCenter = (globalMouse - cellCenterGlobal).Length();
 		bool isNearCenter = distanceFromCenter <= MaxDistanceFromCenter;
-		bool canPlace = hasTile && isNearCenter && CanPlaceAt(cell);
+		bool canPlace = hasTile && isNearCenter && CanPlaceAt(cell) && Player.Instance.Wallet.IsPurchaseAffordable(selectedItem.Cost);
 
 		if (@event is InputEventMouseMotion)
 		{
@@ -122,6 +122,7 @@ public partial class TowerPlacer : Node2D
 
 			// Передаём центр клетки и актуальный canPlace (теперь false, так как клетка занята)
 			UpdatePreview(cellCenterGlobal, hasTile && CanPlaceAt(cell));
+			Player.Instance.Wallet.Spend(selectedItem.Cost);
 		}
 	}
 

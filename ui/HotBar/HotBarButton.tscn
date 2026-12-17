@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://kp7q2hxr40bp"]
 
+[ext_resource type="Script" uid="uid://b707liayi8g78" path="res://ui/HotBar/HotBarButton.cs" id="1_np1sm"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vi5r7"]
 border_width_left = 4
 border_width_top = 4
 border_width_right = 4
 border_width_bottom = 4
 
-[node name="Button" type="Button" unique_id=1413021553]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1d3s6"]
+bg_color = Color(0, 0, 0, 0)
+
+[node name="HotBarButton" type="Button" unique_id=1413021553]
 custom_minimum_size = Vector2(60, 60)
 theme_override_styles/pressed = SubResource("StyleBoxFlat_vi5r7")
 toggle_mode = true
+script = ExtResource("1_np1sm")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1553324792]
 layout_mode = 1
@@ -23,12 +29,21 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="TextureRect" type="TextureRect" parent="MarginContainer" unique_id=1676654081]
+[node name="DarkPanel" type="Panel" parent="MarginContainer" unique_id=971655539]
+unique_name_in_owner = true
+z_index = 1
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1d3s6")
+
+[node name="TowerIcon" type="TextureRect" parent="MarginContainer" unique_id=1676654081]
+unique_name_in_owner = true
 layout_mode = 2
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="." unique_id=223805764]
+[node name="TowerCost" type="Label" parent="." unique_id=223805764]
+unique_name_in_owner = true
+z_index = 2
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

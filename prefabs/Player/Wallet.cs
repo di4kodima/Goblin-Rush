@@ -5,7 +5,7 @@ public partial class Wallet : Node
 {
 	private int _value = 0;
 
-	[Export]
+	[Export(PropertyHint.Range, "0,9999,1")]
 	private int StartMoney
 	{
 		get => Value;
@@ -19,13 +19,14 @@ public partial class Wallet : Node
 		{
 			_value = Math.Max(0, value);
 			Globals.Instance.SyncPlayerCoins();
+			HotBar.Instance?.UpdateTowerButtons();
 		}
 	}
 
 	public bool Spend(int value)
 	{
 		if (_value < value) return false;
-		_value -= value;
+		Value -= value;
 		return true;
 	}
 

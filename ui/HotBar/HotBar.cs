@@ -4,6 +4,8 @@ using Godot;
 
 public partial class HotBar : Node
 {
+	public static HotBar Instance { get; private set; }
+
 	public event Action<TowerItem> SelectedTowerChanged;
 
 	[Export] public TowerItem[] Items { get; set; } = [];
@@ -15,14 +17,16 @@ public partial class HotBar : Node
 		AllowUnpress = true
 	};
 
-	private readonly List<BaseButton> _buttons = new();
+	private readonly List<HotBarButton> _buttons = new();
 
 	public override void _Ready()
 	{
+		Instance = this;
+
 		int index = 0;
 		foreach (Node child in GetChildren())
 		{
-			if (child is BaseButton button)
+			if (child is HotBarButton button)
 			{
 				button.ToggleMode = true;
 				button.ButtonGroup = _btnGroup;
@@ -41,11 +45,12 @@ public partial class HotBar : Node
 	public override void _ExitTree()
 	{
 		SelectedTowerChanged = null;
+		if (Instance == this) Instance = null;
 	}
 
-	private void ApplyItemToButton(BaseButton button, TowerItem item)
+	private void ApplyItemToButton(HotBarButton button, TowerItem item)
 	{
-		TextureRect iconRect = FindFirstTextureRect(button);
+		TextureRect iconRect = button.TowerIcon;
 
 		if (item == null)
 		{
@@ -61,7 +66,6 @@ public partial class HotBar : Node
 
 		if (iconRect != null)
 		{
-			// Сохраняем ваши ExpandMode и StretchMode из сцены, обновляем только Texture
 			iconRect.Texture = item.Icon;
 		}
 		else
@@ -73,12 +77,8 @@ public partial class HotBar : Node
 		string title = string.IsNullOrWhiteSpace(item.Name) ? button.Name : item.Name;
 		button.TooltipText = $"{title} — {item.Cost}";
 
-		// Если внутри кнопки есть Label (например, для вывода цены или названия), заполняем и его
-		Label label = FindFirstLabel(button);
-		if (label != null)
-		{
-			label.Text = $"{item.Cost}";
-		}
+		// Внутри кнопки есть Label для вывода цены или названия, заполняем и его
+		button.SetTowerCost(item.Cost);
 	}
 
 	private static TextureRect FindFirstTextureRect(Node root)
@@ -89,21 +89,6 @@ public partial class HotBar : Node
 				return texRect;
 
 			TextureRect nested = FindFirstTextureRect(child);
-			if (nested != null)
-				return nested;
-		}
-
-		return null;
-	}
-
-	private static Label FindFirstLabel(Node root)
-	{
-		foreach (Node child in root.GetChildren())
-		{
-			if (child is Label label)
-				return label;
-
-			Label nested = FindFirstLabel(child);
 			if (nested != null)
 				return nested;
 		}
@@ -122,5 +107,20 @@ public partial class HotBar : Node
 
 		SelectedItem = index >= 0 && index < Items.Length ? Items[index] : null;
 		SelectedTowerChanged?.Invoke(SelectedItem);
+	}
+
+	public void UpdateTowerButtons()
+	{
+		if (Player.Instance?.Wallet == null) return;
+
+		int index = 0;
+		foreach (HotBarButton button in _buttons)
+		{
+			TowerItem towerItem = index < Items.Length ? Items[index] : null;
+			if (towerItem == null) continue;
+			bool isPurchaseAffordable = Player.Instance.Wallet.IsPurchaseAffordable(towerItem.Cost);
+			button.SetActive(isPurchaseAffordable);
+			index++;
+		}
 	}
 }

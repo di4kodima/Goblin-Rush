@@ -34,7 +34,7 @@ public partial class Projectile : CharacterBody2D
 		if (newDistanceToTarget > _distanceToTarget)
 		{
 			QueueFree();
-			_target.DealDamage(20);
+			_target.HealthComponent.DealDamage(20);
 		}
 		_distanceToTarget = newDistanceToTarget;
 	}

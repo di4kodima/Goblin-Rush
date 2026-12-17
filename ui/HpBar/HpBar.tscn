@@ -16,6 +16,7 @@ bg_color = Color(0.8, 0, 0, 1)
 material = SubResource("ShaderMaterial_vi5r7")
 offset_right = 109.0
 offset_bottom = 13.0
+offset_transform_position = Vector2(8, 0)
 theme_override_styles/panel = SubResource("StyleBoxFlat_vi5r7")
 script = ExtResource("2_yljse")
 Value = 100.0

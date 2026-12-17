@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://u5y67umssbas"]
+
+[ext_resource type="Script" uid="uid://ccge3tso0bxk3" path="res://prefabs/Enemy/HpBar/EnemyHpBar.cs" id="1_akj2g"]
+[ext_resource type="PackedScene" uid="uid://dl5nwwhbu85hl" path="res://ui/HpBar/HpBar.tscn" id="2_va1a2"]
+
+[node name="EnemyHpBar" type="Node2D" unique_id=1756207246]
+script = ExtResource("1_akj2g")
+
+[node name="HpBar" parent="." unique_id=735026453 instance=ExtResource("2_va1a2")]

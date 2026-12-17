@@ -6,11 +6,11 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7g1cb"]
 atlas = ExtResource("1_oss5o")
-region = Rect2(0, 0, 48, 64)
+region = Rect2(17, 0, 31, 64)
 
 [resource]
 script = ExtResource("3_8nxr7")
-Name = "Башня лучников"
+Name = "Башня с пушкой"
 Cost = 60
 Icon = SubResource("AtlasTexture_7g1cb")
 TowerScene = ExtResource("2_i6cqc")

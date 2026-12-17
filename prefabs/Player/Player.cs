@@ -25,6 +25,7 @@ public partial class Player : Node
 		Instance = this;
 		Wallet = GetNode<Wallet>("Wallet");
 		Globals.Instance.SyncPlayerStats();
+		HotBar.Instance?.UpdateTowerButtons();
 	}
 
 	public override void _ExitTree()

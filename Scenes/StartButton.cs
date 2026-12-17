@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class Button : Godot.Button
+public partial class StartButton : Button
 {
 
 	private PackedScene _PlayScene = ResourceLoader.Load<PackedScene>("res://Scenes/game_level.tscn");
