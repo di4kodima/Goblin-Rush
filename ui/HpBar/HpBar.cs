@@ -29,8 +29,9 @@ public partial class HpBar : PanelContainer
 
 	public override void _Ready()
 	{
-		progress_shader = (ShaderMaterial)Material;
-		UpdateTexture(0);
+        progress_shader = (ShaderMaterial)Material.Duplicate();
+		Material = progress_shader;
+        UpdateTexture(0);
 	}
 
 	private void UpdateTexture(float direction)

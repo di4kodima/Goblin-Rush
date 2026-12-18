@@ -11,7 +11,11 @@ public partial class Enemy : PathFollow2D
     private MoveComponent _moveComponent;
     public MoveComponent MoveComponent
     {
-        get => _moveComponent;
+        get {
+            if(_moveComponent is null)
+                _moveComponent = GetNode<MoveComponent>("MoveComponent");
+            return _moveComponent;
+        }
     }
 
     private HealthComponent _healthComponent;
@@ -34,16 +38,6 @@ public partial class Enemy : PathFollow2D
     public override void _ExitTree()
     {
         _moveComponent.OnReachedEnd -= OnReachedEnd;
-    }
-
-
-    public override void _PhysicsProcess(double delta)
-    {
-        Vector2 deltaPos = _moveComponent.DeltaPos;
-        if (deltaPos.LengthSquared() > 0.0001f)
-        {
-            UpdateAnimation(deltaPos);
-        }
     }
 
     private void UpdateAnimation(Vector2 moveDelta)

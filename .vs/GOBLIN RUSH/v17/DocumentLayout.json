@@ -3,16 +3,56 @@
   "WorkspaceRootPath": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\prefabs\\enemy\\movecomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:prefabs\\enemy\\movecomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\prefabs\\enemy\\animcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:prefabs\\enemy\\animcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\spawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\spawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\prefabs\\enemy\\healthcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:prefabs\\enemy\\healthcomponent.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\prefabs\\enemy\\hpbar\\enemyhpbar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:prefabs\\enemy\\hpbar\\enemyhpbar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\ui\\hpbar\\hpbar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:ui\\hpbar\\hpbar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\prefabs\\towers\\cannontower\\projectile\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:prefabs\\towers\\cannontower\\projectile\\projectile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\prefabs\\enemy\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:prefabs\\enemy\\enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\waveenemydata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\waveenemydata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\wave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\wave.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\waveenemydata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\waveenemydata.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\towerscene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\towerscene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\startmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\startmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\prefabs\\towers\\cannontower\\cannontower.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:prefabs\\towers\\cannontower\\cannontower.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\AppData\\Local\\Temp\\VSGeneratedDocuments\\f53ac5ab-9682-700a-2f7f-a83948972206\\Wave_ScriptSerialization.generated.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
@@ -29,20 +69,12 @@
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Scripts\\CS\\Enemy.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\towerscene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\towerscene.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\playerinput.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\playerinput.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\gamefieldmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\gamefieldmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|c:\\users\\\u0434\u043C\u0438\u0442\u0440\u0438\u0439\\documents\\goblin-rush\\scripts\\cs\\startmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{AB7241D2-7B3F-46D1-A558-AA14DC428CEB}|Goblin rush.csproj|solutionrelative:scripts\\cs\\startmenu.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -52,7 +84,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -60,7 +92,111 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MoveComponent.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\MoveComponent.cs",
+              "RelativeDocumentMoniker": "Prefabs\\Enemy\\MoveComponent.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\MoveComponent.cs",
+              "RelativeToolTip": "Prefabs\\Enemy\\MoveComponent.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T19:41:09.577Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "Spawner.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\Spawner.cs",
+              "RelativeDocumentMoniker": "Scripts\\CS\\Spawner.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\Spawner.cs",
+              "RelativeToolTip": "Scripts\\CS\\Spawner.cs",
+              "ViewState": "AgIAABoAAAAAAAAAAAAgwC0AAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-05T20:15:50.36Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EnemyHpBar.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\HpBar\\EnemyHpBar.cs",
+              "RelativeDocumentMoniker": "Prefabs\\Enemy\\HpBar\\EnemyHpBar.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\HpBar\\EnemyHpBar.cs",
+              "RelativeToolTip": "Prefabs\\Enemy\\HpBar\\EnemyHpBar.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T20:11:11.455Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HealthComponent.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\HealthComponent.cs",
+              "RelativeDocumentMoniker": "Prefabs\\Enemy\\HealthComponent.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\HealthComponent.cs",
+              "RelativeToolTip": "Prefabs\\Enemy\\HealthComponent.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwCgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T19:41:24.025Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Projectile.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Towers\\CannonTower\\Projectile\\Projectile.cs",
+              "RelativeDocumentMoniker": "Prefabs\\Towers\\CannonTower\\Projectile\\Projectile.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Towers\\CannonTower\\Projectile\\Projectile.cs",
+              "RelativeToolTip": "Prefabs\\Towers\\CannonTower\\Projectile\\Projectile.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAwwCkAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T19:44:46.543Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HpBar.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\ui\\HpBar\\HpBar.cs",
+              "RelativeDocumentMoniker": "ui\\HpBar\\HpBar.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\ui\\HpBar\\HpBar.cs",
+              "RelativeToolTip": "ui\\HpBar\\HpBar.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T20:20:05.581Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AnimComponent.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\AnimComponent.cs",
+              "RelativeDocumentMoniker": "Prefabs\\Enemy\\AnimComponent.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\AnimComponent.cs",
+              "RelativeToolTip": "Prefabs\\Enemy\\AnimComponent.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAwwCIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T20:44:12.79Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Enemy.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\Enemy.cs",
+              "RelativeDocumentMoniker": "Prefabs\\Enemy\\Enemy.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Enemy\\Enemy.cs",
+              "RelativeToolTip": "Prefabs\\Enemy\\Enemy.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABAAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T19:41:41.779Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
               "Title": "WaveEnemyData.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\WaveEnemyData.cs",
               "RelativeDocumentMoniker": "Scripts\\CS\\WaveEnemyData.cs",
@@ -73,7 +209,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 9,
               "Title": "Wave.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\Wave.cs",
               "RelativeDocumentMoniker": "Scripts\\CS\\Wave.cs",
@@ -86,20 +222,45 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Spawner.cs",
-              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\Spawner.cs",
-              "RelativeDocumentMoniker": "Scripts\\CS\\Spawner.cs",
-              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\Spawner.cs",
-              "RelativeToolTip": "Scripts\\CS\\Spawner.cs",
-              "ViewState": "AgIAACUAAAAAAAAAAAAkwD0AAAAdAAAAAAAAAA==",
+              "DocumentIndex": 10,
+              "Title": "TowerScene.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\TowerScene.cs",
+              "RelativeDocumentMoniker": "Scripts\\CS\\TowerScene.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\TowerScene.cs",
+              "RelativeToolTip": "Scripts\\CS\\TowerScene.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAnwBYAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-05T20:15:50.36Z",
+              "WhenOpened": "2026-12-04T14:34:04.593Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 11,
+              "Title": "StartMenu.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\StartMenu.cs",
+              "RelativeDocumentMoniker": "Scripts\\CS\\StartMenu.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\StartMenu.cs",
+              "RelativeToolTip": "Scripts\\CS\\StartMenu.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-01T13:45:38.233Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "CannonTower.cs",
+              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Towers\\CannonTower\\CannonTower.cs",
+              "RelativeDocumentMoniker": "Prefabs\\Towers\\CannonTower\\CannonTower.cs",
+              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Prefabs\\Towers\\CannonTower\\CannonTower.cs",
+              "RelativeToolTip": "Prefabs\\Towers\\CannonTower\\CannonTower.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAkwF0AAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-17T20:00:25.582Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
               "Title": "Enemy.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\Enemy.cs",
               "RelativeDocumentMoniker": "Scripts\\CS\\Enemy.cs",
@@ -111,19 +272,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "TowerScene.cs",
-              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\TowerScene.cs",
-              "RelativeDocumentMoniker": "Scripts\\CS\\TowerScene.cs",
-              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\TowerScene.cs",
-              "RelativeToolTip": "Scripts\\CS\\TowerScene.cs",
-              "ViewState": "AgIAAAkAAAAAAAAAAIA8wBYAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-04T14:34:04.593Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 13,
               "Title": "Wave_ScriptSerialization.generated.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\AppData\\Local\\Temp\\VSGeneratedDocuments\\f53ac5ab-9682-700a-2f7f-a83948972206\\Wave_ScriptSerialization.generated.cs",
               "RelativeDocumentMoniker": "..\\..\\AppData\\Local\\Temp\\VSGeneratedDocuments\\f53ac5ab-9682-700a-2f7f-a83948972206\\Wave_ScriptSerialization.generated.cs",
@@ -135,7 +284,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 17,
               "Title": "PlayerInput.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\PlayerInput.cs",
               "RelativeDocumentMoniker": "Scripts\\CS\\PlayerInput.cs",
@@ -147,7 +296,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 14,
               "Title": "Wave_ScriptSignals.generated.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\AppData\\Local\\Temp\\VSGeneratedDocuments\\7b895fbd-0a24-b962-06df-4e66dcc3bd82\\Wave_ScriptSignals.generated.cs",
               "RelativeDocumentMoniker": "..\\..\\AppData\\Local\\Temp\\VSGeneratedDocuments\\7b895fbd-0a24-b962-06df-4e66dcc3bd82\\Wave_ScriptSignals.generated.cs",
@@ -159,7 +308,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 18,
               "Title": "GameFieldManager.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\GameFieldManager.cs",
               "RelativeDocumentMoniker": "Scripts\\CS\\GameFieldManager.cs",
@@ -171,7 +320,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 15,
               "Title": "TimeTicker.cs",
               "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scenes\\TimeTicker.cs",
               "RelativeDocumentMoniker": "Scenes\\TimeTicker.cs",
@@ -180,18 +329,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAxwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-04T08:07:45.681Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "StartMenu.cs",
-              "DocumentMoniker": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\StartMenu.cs",
-              "RelativeDocumentMoniker": "Scripts\\CS\\StartMenu.cs",
-              "ToolTip": "C:\\Users\\\u0414\u043C\u0438\u0442\u0440\u0438\u0439\\Documents\\goblin-rush\\Scripts\\CS\\StartMenu.cs",
-              "RelativeToolTip": "Scripts\\CS\\StartMenu.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-01T13:45:38.233Z"
             }
           ]
         }

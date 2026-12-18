@@ -21,15 +21,6 @@ public partial class MoveComponent : Node
 	}
 
 	public Vector2 MoveDirection;
-	private Vector2 _deltaPos;
-	public Vector2 DeltaPos
-	{
-		get
-		{
-			Vector2 prevPos = _actor.GlobalPosition;
-			return _actor.GlobalPosition - prevPos;
-		}
-	}
 
 	[Signal] public delegate void OnReachedEndEventHandler();
 
@@ -41,8 +32,11 @@ public partial class MoveComponent : Node
 
 	private void ApplyStaticState()
 	{
+		GD.Print(_actor);
 		if (!_isReady || _actor == null || !IsInstanceValid(_actor))
-			return;
+			{
+				return;
+			}
 
 		_actor.ProcessMode = _isStatic
 			? ProcessModeEnum.Disabled

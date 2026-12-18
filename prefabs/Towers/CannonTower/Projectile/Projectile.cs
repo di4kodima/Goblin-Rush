@@ -3,6 +3,7 @@ using Godot;
 public partial class Projectile : CharacterBody2D
 {
 	private Vector2 _direction;
+	private Vector2 _targetPos;
 	private Enemy _target;
 	private float _distanceToTarget = float.MaxValue;
 
@@ -11,9 +12,10 @@ public partial class Projectile : CharacterBody2D
 
 	private Sprite2D _texture;
 
-	public void setup(Vector2 position, float direction, Enemy target)
+	public void setup(Vector2 position, float direction, Enemy target, Vector2 targetPos)
 	{
-		GlobalPosition = position;
+        _targetPos = targetPos;
+        GlobalPosition = position;
 		_direction = Vector2.Right.Rotated(direction);
 		Rotation = direction;
 		_target = target;
@@ -30,11 +32,16 @@ public partial class Projectile : CharacterBody2D
 	{
 		GlobalPosition += _direction * (float)delta * Speed;
 
-		float newDistanceToTarget = (_target.GlobalPosition - GlobalPosition).Length();
+
+		float newDistanceToTarget = (_targetPos - GlobalPosition).Length();
 		if (newDistanceToTarget > _distanceToTarget)
 		{
 			QueueFree();
-			_target.HealthComponent.DealDamage(20);
+			if (_target != null)
+			{
+				if (IsInstanceValid(_target) && _target.IsInsideTree())
+					_target?.HealthComponent.DealDamage(20);
+            }
 		}
 		_distanceToTarget = newDistanceToTarget;
 	}
