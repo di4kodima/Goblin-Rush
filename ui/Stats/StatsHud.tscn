@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://drk2x2xe3swir"]
 
-[ext_resource type="Texture2D" uid="uid://ditifktw7jvmj" path="res://assets/pngegg.png" id="1_7g1cb"]
 [ext_resource type="Script" uid="uid://c0sjqabugc6sf" path="res://ui/Stats/StatsHud.cs" id="1_ukmig"]
-[ext_resource type="Texture2D" uid="uid://d3u872jjkkypi" path="res://assets/hearth.png" id="2_yuqlp"]
+[ext_resource type="Texture2D" uid="uid://d002aqwb8p3vm" path="res://assets/Hearth.png" id="2_yuqlp"]
+[ext_resource type="Texture2D" uid="uid://d2mgpi4lqt7jp" path="res://assets/Coin.png" id="3_yuqlp"]
 
 [node name="CoinsHud" type="MarginContainer" unique_id=890980479]
 offset_right = 65.0
@@ -34,8 +34,7 @@ layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/CoinsContainer" unique_id=879356906]
 layout_mode = 2
-texture = ExtResource("1_7g1cb")
-expand_mode = 2
+texture = ExtResource("3_yuqlp")
 
 [node name="CoinsLabel" type="Label" parent="VBoxContainer/CoinsContainer" unique_id=1653125911]
 unique_name_in_owner = true

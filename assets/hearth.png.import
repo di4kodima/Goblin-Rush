@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3u872jjkkypi"
-path="res://.godot/imported/hearth.png-d86416e5e3bca58221146a188ec62378.ctex"
+uid="uid://d002aqwb8p3vm"
+path="res://.godot/imported/Hearth.png-88973f43569e768a43af6cab8200af05.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/hearth.png"
-dest_files=["res://.godot/imported/hearth.png-d86416e5e3bca58221146a188ec62378.ctex"]
+source_file="res://assets/Hearth.png"
+dest_files=["res://.godot/imported/Hearth.png-88973f43569e768a43af6cab8200af05.ctex"]
 
 [params]
 
