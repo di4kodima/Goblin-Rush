@@ -91,7 +91,7 @@ public partial class CannonTower : Area2D
 
 		if (instance is Projectile projectile)
 		{
-			projectile.setup(spawnPos, angle, target);
+			projectile.setup(spawnPos, angle, target, target.GlobalPosition);
 		}
 	}
 

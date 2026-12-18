@@ -38,7 +38,7 @@ public partial class HealthComponent : Node
 	}
 
 	public void DealDamage(float damage)
-	{
-		Hp -= damage;
+    {
+        Hp -= damage;
 	}
 }

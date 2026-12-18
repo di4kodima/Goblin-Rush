@@ -39,9 +39,12 @@ public partial class Spawner : Node2D
                 WaveEnemies.Add(enemy);
 
                 enemy.Visible = false;
+
                 enemy.Position = path.Curve.GetPointPosition(0);
 
+
                 path.AddChild(enemy);
+                enemy.MoveComponent.IsStatic = true;
 
                 timer.WaitTime = wave.SpawnTime / WaveEnemies.Count;
                 timer.Start();

@@ -18,7 +18,7 @@ public partial class EnemyHpBar : Node
 	}
 
 	private void OnHpUpdated(float value)
-	{
-		_hpBar.Value = value;
+    {
+        _hpBar.Value = value;
 	}
 }
