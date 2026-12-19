@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using static TweenHelper;
+
 [Tool]
 public partial class HpBar : PanelContainer
 {
@@ -29,9 +31,9 @@ public partial class HpBar : PanelContainer
 
 	public override void _Ready()
 	{
-        progress_shader = (ShaderMaterial)Material.Duplicate();
+		progress_shader = (ShaderMaterial)Material.Duplicate();
 		Material = progress_shader;
-        UpdateTexture(0);
+		UpdateTexture(0);
 	}
 
 	private void UpdateTexture(float direction)
@@ -40,12 +42,12 @@ public partial class HpBar : PanelContainer
 
 		if (direction < 0 && isAnim)
 		{
-			GetTween().TweenProperty(progress_shader, "shader_parameter/progress_tail", progress, ANIMATION_DURATION);
+			GetTween(this, ref _tween).TweenProperty(progress_shader, "shader_parameter/progress_tail", progress, ANIMATION_DURATION);
 			progress_shader.SetShaderParameter("progress", progress);
 		}
 		else if (direction > 0 && isAnim)
 		{
-			GetTween().TweenProperty(progress_shader, "shader_parameter/progress", progress, ANIMATION_DURATION);
+			GetTween(this, ref _tween).TweenProperty(progress_shader, "shader_parameter/progress", progress, ANIMATION_DURATION);
 			progress_shader.SetShaderParameter("progress_tail", progress);
 		}
 		else
@@ -53,13 +55,5 @@ public partial class HpBar : PanelContainer
 			progress_shader.SetShaderParameter("progress_tail", progress);
 			progress_shader.SetShaderParameter("progress", progress);
 		}
-	}
-
-	private Tween GetTween()
-	{
-		if (_tween != null) _tween.Kill();
-		_tween = CreateTween();
-		_tween.SetEase(Tween.EaseType.OutIn);
-		return _tween;
 	}
 }

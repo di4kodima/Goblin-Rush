@@ -107,22 +107,30 @@ public partial class TowerPlacer : Node2D
 			UpdatePreview(previewPos, canPlace);
 		}
 		else if (@event is InputEventMouseButton mouseEvent
-			&& mouseEvent.Pressed
-			&& mouseEvent.ButtonIndex == MouseButton.Left)
+			&& mouseEvent.Pressed)
 		{
-			if (!canPlace)
-				return;
+			if (mouseEvent.ButtonIndex == MouseButton.Left)
+			{
+				if (!canPlace)
+					return;
 
-			var tower = selectedItem.TowerScene.Instantiate<Node2D>();
-			tower.ProcessMode = ProcessModeEnum.Always;
-			TowersContainer.AddChild(tower);
-			tower.GlobalPosition = cellCenterGlobal;
+				var tower = selectedItem.TowerScene.Instantiate<Node2D>();
+				tower.ProcessMode = ProcessModeEnum.Always;
+				TowersContainer.AddChild(tower);
+				tower.GlobalPosition = cellCenterGlobal;
 
-			_occupiedCells.Add(cell);
+				_occupiedCells.Add(cell);
 
-			// Передаём центр клетки и актуальный canPlace (теперь false, так как клетка занята)
-			UpdatePreview(cellCenterGlobal, hasTile && CanPlaceAt(cell));
-			Player.Instance.Wallet.Spend(selectedItem.Cost);
+				// Передаём центр клетки и актуальный canPlace (теперь false, так как клетка занята)
+				UpdatePreview(cellCenterGlobal, hasTile && CanPlaceAt(cell));
+				Player.Instance.Wallet.Spend(selectedItem.Cost);
+			}
+			else if (mouseEvent.ButtonIndex == MouseButton.Right)
+			{
+				DestroyPreview();
+				HotBar.Instance?.ResetActiveButton();
+				GetViewport().SetInputAsHandled();
+			}
 		}
 	}
 

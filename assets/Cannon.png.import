@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx2j4coln34xw"
-path="res://.godot/imported/Cannon.png-6865a8fd486f673739360ac6e7b386d7.ctex"
+path="res://.godot/imported/Cannon.png-f4ae6c07ef0a8dabae9938224c2a1daf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Cannon.png"
-dest_files=["res://.godot/imported/Cannon.png-6865a8fd486f673739360ac6e7b386d7.ctex"]
+source_file="res://assets/Cannon.png"
+dest_files=["res://.godot/imported/Cannon.png-f4ae6c07ef0a8dabae9938224c2a1daf.ctex"]
 
 [params]
 

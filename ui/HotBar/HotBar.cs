@@ -123,4 +123,14 @@ public partial class HotBar : Node
 			index++;
 		}
 	}
+
+	public void ResetActiveButton()
+	{
+		foreach (Button button in _buttons)
+		{
+			if (!button.ButtonPressed) continue;
+			button.ButtonPressed = false;
+			return;
+		}
+	}
 }
