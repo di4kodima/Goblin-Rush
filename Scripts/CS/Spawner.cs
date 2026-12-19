@@ -28,29 +28,54 @@ public partial class Spawner : Node2D
 
     public void SpawnWave(int waveIndex)
     {
+        if (waveIndex < 0 || waveIndex >= Waves.Count)
+        {
+            GD.PushWarning($"SpawnWave: неверный waveIndex={waveIndex}, Waves.Count={Waves.Count}");
+            return;
+        }
+
         Wave wave = Waves[waveIndex];
+        WaveEnemies.Clear();
+
         foreach (var enemyData in wave.EnemyList)
         {
+            if (enemyData?.enemy == null)
+            {
+                GD.PushWarning("SpawnWave: не задан enemy PackedScene.");
+                continue;
+            }
+
+            Path2D path = GetNodeOrNull<Path2D>(enemyData.Path2D);
+            if (path == null)
+            {
+                GD.PushWarning($"SpawnWave: не найден Path2D по пути '{enemyData.Path2D}' от узла '{Name}'.");
+                continue;
+            }
+
             for (int i = 0; i < enemyData.count; i++)
             {
-                Enemy enemy = enemyData.enemy.Instantiate()  as Enemy;
-                Path2D path = GetNode(enemyData.Path2D) as Path2D;
-
-                WaveEnemies.Add(enemy);
-
+                Enemy enemy = enemyData.enemy.Instantiate<Enemy>();
                 enemy.Visible = false;
-
                 enemy.Position = path.Curve.GetPointPosition(0);
 
-
                 path.AddChild(enemy);
-                enemy.MoveComponent.IsStatic = true;
+                if (enemy.MoveComponent != null)
+                    enemy.MoveComponent.IsStatic = true;
 
-                timer.WaitTime = wave.SpawnTime / WaveEnemies.Count;
-                timer.Start();
+                WaveEnemies.Add(enemy);
             }
         }
+
+        GD.Print($"SpawnWave: подготовлено врагов={WaveEnemies.Count}, SpawnTime={wave.SpawnTime}");
+
+        if (WaveEnemies.Count > 0 && timer != null)
+        {
+            timer.OneShot = false;
+            timer.WaitTime = Mathf.Max(0.01f, wave.SpawnTime);
+            timer.Start();
+        }
     }
+
 
     private void OnTimerTimeout()
     {
@@ -61,12 +86,18 @@ public partial class Spawner : Node2D
         }
 
         Enemy enemy = WaveEnemies[0];
+        WaveEnemies.RemoveAt(0);
 
-        enemy.Visible = true;
-        enemy.MoveComponent.IsStatic = false;
+        if (IsInstanceValid(enemy))
+        {
+            enemy.Visible = true;
+            enemy.MoveComponent.IsStatic = false;
+        }
 
-        WaveEnemies.Remove(enemy);
-
-        timerIsTimeout = true;
+        if (WaveEnemies.Count == 0)
+        {
+            timer.Stop();
+        }
     }
+
 }
