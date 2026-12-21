@@ -14,5 +14,4 @@ Name = "Башня с пушкой"
 Cost = 60
 Icon = SubResource("AtlasTexture_7g1cb")
 TowerScene = ExtResource("2_i6cqc")
-PreviewScene = ExtResource("2_i6cqc")
 metadata/_custom_type_script = "uid://m1c66stccn5b"

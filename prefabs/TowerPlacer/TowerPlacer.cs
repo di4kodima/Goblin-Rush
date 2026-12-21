@@ -13,7 +13,7 @@ public partial class TowerPlacer : Node2D
 	public float MaxDistanceFromCenter { get; set; } = 20f;
 
 	private readonly HashSet<Vector2I> _occupiedCells = new();
-	private Node2D _activePreview;
+	private Tower _activePreview;
 	private Vector2 _lastPreviewPos = new(float.MinValue, float.MinValue);
 
 	public override void _Ready()
@@ -40,23 +40,23 @@ public partial class TowerPlacer : Node2D
 		if (item == null || TowersContainer == null)
 			return;
 
-		PackedScene previewScene = item.PreviewScene ?? item.TowerScene;
+		PackedScene previewScene = item.TowerScene;
 		if (previewScene == null)
 		{
-			GD.PushError($"У ресурса '{item.ResourcePath}' не задана сцена превью или башни.");
+			GD.PushError($"У ресурса '{item.ResourcePath}' не задана сцена башни.");
 			return;
 		}
 
 		Node instance = previewScene.Instantiate();
-		if (instance is not Node2D preview)
+		if (instance is not Tower preview)
 		{
-			GD.PushError($"Корневой узел сцены '{previewScene.ResourcePath}' должен наследоваться от Node2D.");
+			GD.PushError($"Корневой узел сцены '{previewScene.ResourcePath}' должен наследоваться от Tower.");
 			instance.QueueFree();
 			return;
 		}
 
 		_activePreview = preview;
-		_activePreview.ProcessMode = ProcessModeEnum.Disabled;
+		_activePreview.SetTowerItemState(TowerItemState.PREVIEW);
 		_activePreview.Visible = false;
 		_activePreview.GlobalPosition = new Vector2(-10000f, -10000f);
 		_lastPreviewPos = new Vector2(float.MinValue, float.MinValue);
@@ -114,9 +114,9 @@ public partial class TowerPlacer : Node2D
 				if (!canPlace)
 					return;
 
-				var tower = selectedItem.TowerScene.Instantiate<Node2D>();
-				tower.ProcessMode = ProcessModeEnum.Always;
+				var tower = selectedItem.TowerScene.Instantiate<Tower>();
 				TowersContainer.AddChild(tower);
+				tower.SetTowerItemState(TowerItemState.PLACED);
 				tower.GlobalPosition = cellCenterGlobal;
 
 				_occupiedCells.Add(cell);

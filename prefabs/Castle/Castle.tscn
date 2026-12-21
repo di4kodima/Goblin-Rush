@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cl5vyvsfnmcji"]
+
+[ext_resource type="Texture2D" uid="uid://pkfkce8iee45" path="res://assets/Castle.png" id="1_458oo"]
+
+[node name="Castle" type="Node2D" unique_id=516171623]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1202057065]
+scale = Vector2(1.16098, 1.16098)
+texture = ExtResource("1_458oo")

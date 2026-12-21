@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://ditkhbkcdmrls" path="res://prefabs/spawner.tscn" id="18_t3xx2"]
 [ext_resource type="Script" uid="uid://d0n5a4icqjc4r" path="res://Scripts/CS/Wave.cs" id="19_4ilpx"]
 [ext_resource type="Script" uid="uid://btm0edfuwgqoq" path="res://Scripts/CS/WaveEnemyData.cs" id="20_b78im"]
+[ext_resource type="PackedScene" uid="uid://cl5vyvsfnmcji" path="res://prefabs/Castle/Castle.tscn" id="25_b78im"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_w0fld"]
 scenes/1/scene = ExtResource("3_g3g87")
@@ -212,3 +213,6 @@ TowersContainer = NodePath("../TowerContainer")
 HotBar = NodePath("../Player/CanvasLayer/MarginContainer/HotBar")
 
 [node name="TowerContainer" type="Node2D" parent="." unique_id=1446733263]
+
+[node name="Castle" parent="." unique_id=516171623 instance=ExtResource("25_b78im")]
+position = Vector2(2080, 416)

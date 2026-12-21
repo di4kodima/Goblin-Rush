@@ -1,61 +1,39 @@
 [gd_scene format=3 uid="uid://cel4720djxjn1"]
 
-[ext_resource type="Script" uid="uid://bmvvfmxq6i6o1" path="res://prefabs/Towers/CannonTower/CannonTower.cs" id="1_am0d6"]
-[ext_resource type="PackedScene" uid="uid://4pgodfacssyt" path="res://prefabs/Towers/CannonTower/Projectile/Projectile.tscn" id="2_8ses5"]
+[ext_resource type="Script" uid="uid://bmvvfmxq6i6o1" path="res://prefabs/Towers/CannonTower/CannonTower.cs" id="1_8ses5"]
+[ext_resource type="PackedScene" uid="uid://d1ikkm0m6hh2e" path="res://prefabs/Towers/CannonTower/FireZone/FireZone.tscn" id="2_kmt38"]
 [ext_resource type="Texture2D" uid="uid://duskc4m14lhks" path="res://assets/CannonTower.png" id="3_8ses5"]
-[ext_resource type="Texture2D" uid="uid://cx2j4coln34xw" path="res://assets/Cannon.png" id="4_kmt38"]
-[ext_resource type="Script" uid="uid://daew5s4e8amcr" path="res://prefabs/Towers/CannonTower/Cannon.cs" id="5_ics7q"]
-[ext_resource type="PackedScene" uid="uid://ddj0pr5bqmwpp" path="res://prefabs/Towers/CannonTower/ShotParticles.tscn" id="6_emmwo"]
-[ext_resource type="AudioStream" uid="uid://ch8oefi3pyk1g" path="res://assets/Audio/cannon-shot.mp3" id="7_emmwo"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_twmd7"]
-radius = 100.0
+[ext_resource type="PackedScene" uid="uid://lwof6rqkojro" path="res://prefabs/Towers/CannonTower/Cannon/Cannon.tscn" id="4_8ses5"]
+[ext_resource type="Script" uid="uid://52i8exqjao5c" path="res://prefabs/Towers/CannonTower/HoverZone.cs" id="5_kmt38"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hg6ye"]
 atlas = ExtResource("3_8ses5")
 region = Rect2(17, 8, 30, 56)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vi5r7"]
-atlas = ExtResource("4_kmt38")
-region = Rect2(25, 22, 17, 17)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vi5r7"]
+size = Vector2(50, 50)
 
 [node name="CannonTower" type="Area2D" unique_id=361768240]
 collision_layer = 0
-script = ExtResource("1_am0d6")
+script = ExtResource("1_8ses5")
 
-[node name="FireZone" type="CollisionShape2D" parent="." unique_id=1732579890]
-position = Vector2(0, -8)
-shape = SubResource("CircleShape2D_twmd7")
+[node name="FireZone" parent="." unique_id=1097119525 node_paths=PackedStringArray("_actor", "_hoverZone") instance=ExtResource("2_kmt38")]
+_actor = NodePath("..")
+_hoverZone = NodePath("../HoverZone")
 
 [node name="Tower" type="Sprite2D" parent="." unique_id=355654628]
 texture = SubResource("AtlasTexture_hg6ye")
 offset = Vector2(0, -12)
 
-[node name="Cannon" type="Sprite2D" parent="." unique_id=730210552]
+[node name="Cannon" parent="." unique_id=66201842 instance=ExtResource("4_8ses5")]
 position = Vector2(-1.9073486e-06, -27.999992)
-rotation = -0.7853982
-texture = SubResource("AtlasTexture_vi5r7")
-offset = Vector2(7.5, -7.5)
-script = ExtResource("5_ics7q")
-ROTATION_DURATION = 0.1
-ProjectileScene = ExtResource("2_8ses5")
-
-[node name="ShotParticles" parent="Cannon" unique_id=1735525235 instance=ExtResource("6_emmwo")]
-unique_name_in_owner = true
-position = Vector2(12.727927, -12.727924)
-rotation = -0.7841238
-lifetime = 0.1
-explosiveness = 0.5
-fixed_fps = 60
-
-[node name="ShotPoint" type="Marker2D" parent="Cannon" unique_id=1190475705]
-unique_name_in_owner = true
-position = Vector2(14.849249, -14.849247)
-
-[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Cannon" unique_id=1282087006]
-position = Vector2(13.435036, -13.435034)
-stream = ExtResource("7_emmwo")
 
 [node name="ReloadTimer" type="Timer" parent="." unique_id=590707709]
 wait_time = 0.8
-autostart = true
+
+[node name="HoverZone" type="Area2D" parent="." unique_id=1091094413]
+script = ExtResource("5_kmt38")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverZone" unique_id=684574862]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_vi5r7")

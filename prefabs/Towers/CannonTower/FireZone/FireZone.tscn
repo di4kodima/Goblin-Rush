@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://d1ikkm0m6hh2e"]
+
+[ext_resource type="Script" uid="uid://cmigh8r006l7i" path="res://prefabs/Towers/CannonTower/FireZone/FireZone.cs" id="1_aflln"]
+[ext_resource type="Script" uid="uid://df2lxviqh5gqt" path="res://prefabs/Towers/CannonTower/FireZone/RangeIndicator.cs" id="2_5t8gr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_twmd7"]
+radius = 100.0
+
+[node name="FireZone" type="CollisionShape2D" unique_id=1097119525]
+shape = SubResource("CircleShape2D_twmd7")
+script = ExtResource("1_aflln")
+
+[node name="RangeIndicator" type="Node2D" parent="." unique_id=628996378]
+script = ExtResource("2_5t8gr")
+FillColor = Color(0.27439997, 0.79183996, 0.98, 0.5058824)

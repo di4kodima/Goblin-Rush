@@ -1,14 +1,14 @@
 [gd_scene format=3 uid="uid://qe372wsen5sf"]
 
-[ext_resource type="Script" uid="uid://cxtsitsrxt7jm" path="res://Prefabs/Enemy/Enemy.cs" id="1_hskus"]
-[ext_resource type="Texture2D" uid="uid://dnuuakpry3m34" path="res://Assets/Animations/Goblin_front-sheet.png" id="2_4fqf7"]
-[ext_resource type="PackedScene" uid="uid://u5y67umssbas" path="res://Prefabs/Enemy/HpBar/EnemyHpBar.tscn" id="2_hskus"]
-[ext_resource type="Texture2D" uid="uid://bbbvt62rctmy" path="res://Assets/Animations/Goblin_left-sheet.png" id="3_m1gwc"]
-[ext_resource type="Texture2D" uid="uid://sw331kl5uwot" path="res://Assets/Animations/Goblin_right-sheet.png" id="4_d1brs"]
-[ext_resource type="Texture2D" uid="uid://mse0oaexalrm" path="res://Assets/Animations/Goblin_back-sheet.png" id="5_6ikya"]
-[ext_resource type="Script" uid="uid://dr1adhko41rs8" path="res://Prefabs/Enemy/MoveComponent.cs" id="7_04c87"]
-[ext_resource type="Script" uid="uid://bwlqwueupexy3" path="res://Prefabs/Enemy/HealthComponent.cs" id="8_04c87"]
-[ext_resource type="Script" uid="uid://emn6ywc24rlc" path="res://Prefabs/Enemy/AnimComponent.cs" id="9_jsv0s"]
+[ext_resource type="Script" uid="uid://cxtsitsrxt7jm" path="res://prefabs/Enemy/Enemy.cs" id="1_hskus"]
+[ext_resource type="Texture2D" uid="uid://dnuuakpry3m34" path="res://assets/Animations/Goblin_front-sheet.png" id="2_4fqf7"]
+[ext_resource type="PackedScene" uid="uid://u5y67umssbas" path="res://prefabs/Enemy/HpBar/EnemyHpBar.tscn" id="2_hskus"]
+[ext_resource type="Texture2D" uid="uid://bbbvt62rctmy" path="res://assets/Animations/Goblin_left-sheet.png" id="3_m1gwc"]
+[ext_resource type="Texture2D" uid="uid://sw331kl5uwot" path="res://assets/Animations/Goblin_right-sheet.png" id="4_d1brs"]
+[ext_resource type="Texture2D" uid="uid://mse0oaexalrm" path="res://assets/Animations/Goblin_back-sheet.png" id="5_6ikya"]
+[ext_resource type="Script" uid="uid://dr1adhko41rs8" path="res://prefabs/Enemy/MoveComponent.cs" id="7_04c87"]
+[ext_resource type="Script" uid="uid://bwlqwueupexy3" path="res://prefabs/Enemy/HealthComponent.cs" id="8_04c87"]
+[ext_resource type="Script" uid="uid://emn6ywc24rlc" path="res://prefabs/Enemy/AnimComponent.cs" id="9_jsv0s"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vi5r7"]
 radius = 7.0
@@ -204,10 +204,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Enemy" type="PathFollow2D" unique_id=901453590 node_paths=PackedStringArray("AnimSprite") groups=["enemies"]]
+[node name="Enemy" type="PathFollow2D" unique_id=901453590 groups=["enemies"]]
 scale = Vector2(2.2399986, 2.2399986)
 script = ExtResource("1_hskus")
-AnimSprite = NodePath("AnimatedSprite2D")
 
 [node name="EnemyHpBar" parent="." unique_id=1756207246 instance=ExtResource("2_hskus")]
 position = Vector2(-12.500008, -12.946436)

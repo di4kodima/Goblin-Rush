@@ -3,7 +3,6 @@ using System;
 
 public partial class Cannon : Sprite2D
 {
-
 	[Export(PropertyHint.Range, "0,1,")] float ROTATION_DURATION = 0.2f;
 	private GpuParticles2D _shotParticles;
 	private AudioStreamPlayer2D _audioPlayer;
