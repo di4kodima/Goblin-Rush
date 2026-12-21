@@ -138,13 +138,21 @@ sources/1 = SubResource("TileSetAtlasSource_g3g87")
 script = ExtResource("20_b78im")
 enemy = ExtResource("4_u7uub")
 Path2D = NodePath("../Path2D")
+<<<<<<< HEAD
+count = 200
+=======
 count = 50
+>>>>>>> b42f4b64ca9d13cb2141de88c1cb34bbd9d3a0a4
 metadata/_custom_type_script = "uid://btm0edfuwgqoq"
 
 [sub_resource type="Resource" id="Resource_4ilpx"]
 script = ExtResource("19_4ilpx")
 EnemyList = Array[Object]([SubResource("Resource_b78im")])
+<<<<<<< HEAD
+SpawnTime = 3600.0
+=======
 SpawnTime = 2.0
+>>>>>>> b42f4b64ca9d13cb2141de88c1cb34bbd9d3a0a4
 metadata/_custom_type_script = "uid://d0n5a4icqjc4r"
 
 [sub_resource type="Curve2D" id="Curve2D_6mi8o"]

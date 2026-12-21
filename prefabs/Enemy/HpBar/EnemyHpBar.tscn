@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ccge3tso0bxk3" path="res://Prefabs/Enemy/HpBar/EnemyHpBar.cs" id="1_akj2g"]
 [ext_resource type="PackedScene" uid="uid://dl5nwwhbu85hl" path="res://ui/HpBar/HpBar.tscn" id="2_va1a2"]
-[ext_resource type="Shader" uid="uid://c5ebdmewvb1wm" path="res://ui/HpBar/HpBar.gdshader" id="3_aj8om"]
+[ext_resource type="Shader" uid="uid://72tym7gnbwxq" path="res://ui/HpBar/sumetryHpBar.gdshader" id="3_aj8om"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j1dy0"]
 shader = ExtResource("3_aj8om")
@@ -10,9 +10,8 @@ shader_parameter/progress = 1.0
 shader_parameter/progress_tail = 1.0
 shader_parameter/tail_color = Color(1, 1, 1, 1)
 
-[node name="EnemyHpBar" type="Node2D" unique_id=1756207246 node_paths=PackedStringArray("_hpBar")]
+[node name="EnemyHpBar" type="Node2D" unique_id=1756207246]
 script = ExtResource("1_akj2g")
-_hpBar = NodePath("HpBar")
 
 [node name="HpBar" parent="." unique_id=735026453 instance=ExtResource("2_va1a2")]
 material = SubResource("ShaderMaterial_j1dy0")
