@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cel4720djxjn1"]
 
-[ext_resource type="Script" uid="uid://bvk7w5lnmqr1y" path="res://Prefabs/Towers/ArchTower/ArchTower.cs" id="1_xydve"]
-[ext_resource type="PackedScene" uid="uid://dgvunwt4a378" path="res://Prefabs/Towers/FireZone/FireZone.tscn" id="2_xydve"]
-[ext_resource type="Texture2D" uid="uid://bmyiv1rwqhbq4" path="res://Assets/ArchTower_1.png" id="3_fl76r"]
-[ext_resource type="PackedScene" uid="uid://lwof6rqkojro" path="res://Prefabs/Towers/ArchTower/Bow/Bow.tscn" id="4_0pyij"]
-[ext_resource type="PackedScene" uid="uid://llxtawct13vu" path="res://Prefabs/Towers/HoverZone/HoverZone.tscn" id="5_xydve"]
+[ext_resource type="Script" uid="uid://bvk7w5lnmqr1y" path="res://prefabs/Towers/ArchTower/ArchTower.cs" id="1_xydve"]
+[ext_resource type="PackedScene" uid="uid://dgvunwt4a378" path="res://prefabs/Towers/FireZone/FireZone.tscn" id="2_xydve"]
+[ext_resource type="Texture2D" uid="uid://bmyiv1rwqhbq4" path="res://assets/ArchTower_1.png" id="3_fl76r"]
+[ext_resource type="PackedScene" uid="uid://lwof6rqkojro" path="res://prefabs/Towers/ArchTower/Bow/Bow.tscn" id="4_0pyij"]
+[ext_resource type="PackedScene" uid="uid://llxtawct13vu" path="res://prefabs/Towers/HoverZone/HoverZone.tscn" id="5_xydve"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vi5r7"]
 size = Vector2(52, 44)
@@ -26,7 +26,7 @@ position = Vector2(0, -21)
 autoplay = "default"
 
 [node name="ReloadTimer" type="Timer" parent="." unique_id=590707709]
-wait_time = 0.007
+wait_time = 0.5
 
 [node name="HoverZone" parent="." unique_id=493361886 instance=ExtResource("5_xydve")]
 

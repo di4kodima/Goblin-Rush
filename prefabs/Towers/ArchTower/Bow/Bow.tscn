@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://lwof6rqkojro"]
 
-[ext_resource type="Texture2D" uid="uid://c5xxweommmm6r" path="res://Assets/Animations/Bow_anim.png" id="1_4ur75"]
-[ext_resource type="Script" uid="uid://dd2ijta4n1utq" path="res://Prefabs/Towers/ArchTower/Bow/Bow.cs" id="2_s6gim"]
-[ext_resource type="PackedScene" uid="uid://4pgodfacssyt" path="res://Prefabs/Towers/ArchTower/Projectile/Arch.tscn" id="3_6koxa"]
-[ext_resource type="AudioStream" uid="uid://qlxq836s328u" path="res://Assets/Audio/bow_pull.mp3" id="4_too8g"]
-[ext_resource type="AudioStream" uid="uid://dkf3rgnig8ehq" path="res://Assets/Audio/bow_shot.mp3" id="5_ee6tf"]
+[ext_resource type="Texture2D" uid="uid://c5xxweommmm6r" path="res://assets/Animations/Bow_anim.png" id="1_4ur75"]
+[ext_resource type="Script" uid="uid://dd2ijta4n1utq" path="res://prefabs/Towers/ArchTower/Bow/Bow.cs" id="2_s6gim"]
+[ext_resource type="PackedScene" uid="uid://4pgodfacssyt" path="res://prefabs/Towers/ArchTower/Projectile/Arrow.tscn" id="3_6koxa"]
+[ext_resource type="AudioStream" uid="uid://qlxq836s328u" path="res://assets/Audio/bow_pull.mp3" id="4_too8g"]
+[ext_resource type="AudioStream" uid="uid://dkf3rgnig8ehq" path="res://assets/Audio/bow_shot.mp3" id="5_ee6tf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6koxa"]
 atlas = ExtResource("1_4ur75")
@@ -210,8 +210,7 @@ _data = {
 
 [node name="Bow" type="AnimatedSprite2D" unique_id=198829910]
 sprite_frames = SubResource("SpriteFrames_vi5r7")
-animation = &"shot"
-frame = 3
+animation = &"pull"
 offset = Vector2(0, -5)
 script = ExtResource("2_s6gim")
 ProjectileScene = ExtResource("3_6koxa")

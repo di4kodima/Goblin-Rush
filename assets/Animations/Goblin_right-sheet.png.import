@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://sw331kl5uwot"
-path="res://.godot/imported/Goblin_right-sheet.png-e6677b4796f30bc9372fe054d814ff4d.ctex"
+path="res://.godot/imported/Goblin_right-sheet.png-67b5d5971da88b2f99d616124f92fe85.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Animations/Goblin_right-sheet.png"
-dest_files=["res://.godot/imported/Goblin_right-sheet.png-e6677b4796f30bc9372fe054d814ff4d.ctex"]
+source_file="res://assets/Animations/Goblin_right-sheet.png"
+dest_files=["res://.godot/imported/Goblin_right-sheet.png-67b5d5971da88b2f99d616124f92fe85.ctex"]
 
 [params]
 

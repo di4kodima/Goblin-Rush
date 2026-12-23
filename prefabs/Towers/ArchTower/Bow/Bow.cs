@@ -6,50 +6,54 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 	[Export(PropertyHint.Range, "0,1,")] float ROTATION_DURATION = 0.2f;
 	private AudioStreamPlayer2D _audioPlayer;
 	private AnimationPlayer _animationPlayer;
-	private AudioStreamPlayer2D _GetAudioPlayer
+	private AnimationPlayer _getAnimationPlayer
 	{
 		get
 		{
-			if (_audioPlayer is null)
-			{
-				_audioPlayer = GetNode<AudioStreamPlayer2D>("%AudioPlayer");
-			}
+			_animationPlayer ??= GetNode<AnimationPlayer>("AnimationPlayer");
+			return _animationPlayer;
+		}
+	}
+	private AudioStreamPlayer2D _getAudioPlayer
+	{
+		get
+		{
+			_audioPlayer ??= GetNode<AudioStreamPlayer2D>("%AudioPlayer");
 			return _audioPlayer;
 		}
 	}
-    public Marker2D ShotPoint { get; private set; }
+	public Marker2D ShotPoint { get; private set; }
 	[Export] public PackedScene ProjectileScene { get; set; }
 
 	private const float SpriteAngleOffset = (float)Math.PI / 2;
 	private bool _IsStretched = false;
 
 
-    private Enemy _pendingTarget;
+	private Enemy _pendingTarget;
 
 	public override void _Ready()
 	{
-        _animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
-        _audioPlayer = GetNode<AudioStreamPlayer2D>("%AudioPlayer");
-        ShotPoint = GetNode<Marker2D>("%ShotPoint");
-        _animationPlayer.AnimationFinished += OnAnimationFinished;
-		Pull();
-    }
+		_animationPlayer = GetNode<AnimationPlayer>("%AnimationPlayer");
+		_audioPlayer = GetNode<AudioStreamPlayer2D>("%AudioPlayer");
+		ShotPoint = GetNode<Marker2D>("%ShotPoint");
+		_animationPlayer.AnimationFinished += OnAnimationFinished;
+	}
 
 	public override void _ExitTree()
 	{
-        _animationPlayer.AnimationFinished -= OnAnimationFinished;
-    }
+		_animationPlayer.AnimationFinished -= OnAnimationFinished;
+	}
 
 	private void Pull()
 	{
 		if (_IsStretched)
 			return;
-        if (_animationPlayer.IsPlaying() && _animationPlayer.CurrentAnimation == "pull")
-        {
-            return;
-        }
-        _animationPlayer.Play("pull");
-    }
+		if (_animationPlayer.IsPlaying() && _animationPlayer.CurrentAnimation == "pull")
+		{
+			return;
+		}
+		_animationPlayer.Play("pull");
+	}
 
 	public void AimTowards(Vector2 targetGlobalPos, double delta, float turnSpeedRadPerSec = 8f)
 	{
@@ -73,25 +77,25 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 		return angleToTarget + SpriteAngleOffset;
 	}
 
-    public void Shot(Enemy target)
-    {
-        _pendingTarget = target;
+	public void Shot(Enemy target)
+	{
+		_pendingTarget = target;
 
-        if (!_IsStretched)
-        {
-            return;
-        }
+		if (!_IsStretched)
+		{
+			return;
+		}
 
-        if (_animationPlayer.IsPlaying() && _animationPlayer.CurrentAnimation == "shot")
-        {
-            return;
-        }
+		if (_animationPlayer.IsPlaying() && _animationPlayer.CurrentAnimation == "shot")
+		{
+			return;
+		}
 
-        _animationPlayer.Play("shot");
-        SpawnProjectile();
-    }
+		_animationPlayer.Play("shot");
+		SpawnProjectile();
+	}
 
-    private void OnAnimationFinished(StringName animName)
+	private void OnAnimationFinished(StringName animName)
 	{
 		if (animName == "pull")
 		{
@@ -102,41 +106,36 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 		if (animName == "shot")
 		{
 			_IsStretched = false;
-            Pull();
-        }
-    }
+			Pull();
+		}
+	}
 
 	private void SpawnProjectile()
-    {
-        Enemy target = _pendingTarget;
-        _pendingTarget = null;
+	{
+		Enemy target = _pendingTarget;
+		_pendingTarget = null;
 
-        if (target == null || !IsInstanceValid(target) || !target.IsInsideTree())
-            return;
-
-        Vector2 spawnPos = ShotPoint.GlobalPosition;
-        if (ProjectileScene == null)
+		if (target == null || !IsInstanceValid(target) || !target.IsInsideTree())
 			return;
 
-		var instance = ProjectileScene.Instantiate<Arch>();
-		
+		Vector2 spawnPos = ShotPoint.GlobalPosition;
+		if (ProjectileScene == null)
+			return;
+
+		var instance = ProjectileScene.Instantiate<Arrow>();
+
 		Node container = GetTree().CurrentScene ?? GetParent();
 		container?.AddChild(instance);
 		instance.GlobalPosition = spawnPos;
 
-		if (instance is Arch projectile)
+		if (instance is Arrow projectile)
 		{
 			projectile.setup(target);
 		}
 	}
 
-    public void OnTowerStateChanged(TowerItemState state)
-    {
-		if (state == TowerItemState.PREVIEW)
-		{
-            _GetAudioPlayer.VolumeDb = -80;
-		}
-		else
-            _GetAudioPlayer.VolumeDb = 0;
-    }
+	public void OnTowerStateChanged(TowerItemState state)
+	{
+		if (state == TowerItemState.PLACED) Pull();
+	}
 }

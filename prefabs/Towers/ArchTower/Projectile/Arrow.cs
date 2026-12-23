@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class Arch : CharacterBody2D
+public partial class Arrow : CharacterBody2D
 {
 	private Vector2 _targetPos;
 	private Enemy _target;
@@ -17,10 +17,10 @@ public partial class Arch : CharacterBody2D
 	}
 
 	public override void _Process(double delta)
-    {
+	{
 		MoveLocalX(Speed * (float)delta, false);
-        float newDistanceToTarget = (_targetPos - GlobalPosition).Length();
-        if (newDistanceToTarget > _distanceToTarget)
+		float newDistanceToTarget = (_targetPos - GlobalPosition).Length();
+		if (newDistanceToTarget > _distanceToTarget)
 		{
 			QueueFree();
 			if (_target != null)
