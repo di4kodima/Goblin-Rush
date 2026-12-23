@@ -1,23 +1,23 @@
-[gd_scene format=3 uid="uid://lwof6rqkojro"]
+[gd_scene format=3 uid="uid://bw4lpj0uiyd6"]
 
-[ext_resource type="Texture2D" uid="uid://cx2j4coln34xw" path="res://assets/Cannon.png" id="1_drx01"]
-[ext_resource type="Script" uid="uid://dd2ijta4n1utq" path="res://prefabs/Towers/CannonTower/Cannon/Cannon.cs" id="2_drx01"]
-[ext_resource type="PackedScene" uid="uid://4pgodfacssyt" path="res://prefabs/Towers/CannonTower/Projectile/Projectile.tscn" id="3_ehmrr"]
-[ext_resource type="PackedScene" uid="uid://ddj0pr5bqmwpp" path="res://prefabs/Towers/CannonTower/ShotParticles.tscn" id="4_nrs1s"]
-[ext_resource type="AudioStream" uid="uid://ch8oefi3pyk1g" path="res://assets/Audio/cannon-shot.mp3" id="5_gtt70"]
+[ext_resource type="Texture2D" uid="uid://cx2j4coln34xw" path="res://assets/Cannon.png" id="1_ruqqt"]
+[ext_resource type="Script" uid="uid://ci06bqi1tk48l" path="res://prefabs/Towers/CannonTower/Cannon/Cannon.cs" id="2_w4ia5"]
+[ext_resource type="PackedScene" uid="uid://32yipywicer1" path="res://prefabs/Towers/CannonTower/Projectile/Cannonball.tscn" id="3_ffdu4"]
+[ext_resource type="PackedScene" uid="uid://cc0mb2j6bq05i" path="res://prefabs/Towers/CannonTower/ShotParticles.tscn" id="4_vdr2a"]
+[ext_resource type="AudioStream" uid="uid://ch8oefi3pyk1g" path="res://assets/Audio/cannon-shot.mp3" id="5_7v1wy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vi5r7"]
-atlas = ExtResource("1_drx01")
+atlas = ExtResource("1_ruqqt")
 region = Rect2(25, 22, 17, 17)
 
 [node name="Cannon" type="Sprite2D" unique_id=66201842]
 rotation = -0.7853982
 texture = SubResource("AtlasTexture_vi5r7")
 offset = Vector2(7.5, -7.5)
-script = ExtResource("2_drx01")
-ProjectileScene = ExtResource("3_ehmrr")
+script = ExtResource("2_w4ia5")
+ProjectileScene = ExtResource("3_ffdu4")
 
-[node name="ShotParticles" parent="." unique_id=1735525235 instance=ExtResource("4_nrs1s")]
+[node name="ShotParticles" parent="." unique_id=1735525235 instance=ExtResource("4_vdr2a")]
 unique_name_in_owner = true
 position = Vector2(12.727927, -12.727924)
 rotation = -0.7841238
@@ -31,4 +31,4 @@ position = Vector2(14.849249, -14.849247)
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=984947364]
 position = Vector2(13.435036, -13.435034)
-stream = ExtResource("5_gtt70")
+stream = ExtResource("5_7v1wy")

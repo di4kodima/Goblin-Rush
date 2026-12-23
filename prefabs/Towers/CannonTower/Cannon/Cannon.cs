@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Cannon : Sprite2D
+public partial class Cannon : Sprite2D, ITowerWeapon
 {
 	[Export(PropertyHint.Range, "0,1,")] float ROTATION_DURATION = 0.2f;
 	private GpuParticles2D _shotParticles;
@@ -59,7 +59,7 @@ public partial class Cannon : Sprite2D
 		Node container = GetTree().CurrentScene ?? GetParent();
 		container?.AddChild(instance);
 
-		if (instance is Projectile projectile)
+		if (instance is Cannonball projectile)
 		{
 			projectile.setup(spawnPos, angle, target, target.GlobalPosition);
 		}

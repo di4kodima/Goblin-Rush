@@ -1,13 +1,14 @@
-[gd_scene format=3 uid="uid://cel4720djxjn1"]
+[gd_scene format=3 uid="uid://bgyp1lmq7qjbo"]
 
-[ext_resource type="Script" uid="uid://bmvvfmxq6i6o1" path="res://prefabs/Towers/CannonTower/CannonTower.cs" id="1_8ses5"]
-[ext_resource type="PackedScene" uid="uid://d1ikkm0m6hh2e" path="res://prefabs/Towers/CannonTower/FireZone/FireZone.tscn" id="2_kmt38"]
-[ext_resource type="Texture2D" uid="uid://duskc4m14lhks" path="res://assets/CannonTower.png" id="3_8ses5"]
-[ext_resource type="PackedScene" uid="uid://lwof6rqkojro" path="res://prefabs/Towers/CannonTower/Cannon/Cannon.tscn" id="4_8ses5"]
-[ext_resource type="Script" uid="uid://52i8exqjao5c" path="res://prefabs/Towers/CannonTower/HoverZone.cs" id="5_kmt38"]
+[ext_resource type="Script" uid="uid://b3uhxwa2ldh7t" path="res://prefabs/Towers/CannonTower/CannonTower.cs" id="1_3dq40"]
+[ext_resource type="PackedScene" uid="uid://dgvunwt4a378" path="res://prefabs/Towers/FireZone/FireZone.tscn" id="2_q30r1"]
+[ext_resource type="Texture2D" uid="uid://duskc4m14lhks" path="res://assets/CannonTower.png" id="3_gpkvs"]
+[ext_resource type="PackedScene" uid="uid://bw4lpj0uiyd6" path="res://prefabs/Towers/CannonTower/Cannon/Cannon.tscn" id="4_te44y"]
+[ext_resource type="PackedScene" uid="uid://32yipywicer1" path="res://prefabs/Towers/CannonTower/Projectile/Cannonball.tscn" id="5_ics7q"]
+[ext_resource type="PackedScene" uid="uid://llxtawct13vu" path="res://prefabs/Towers/HoverZone/HoverZone.tscn" id="5_kmt38"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hg6ye"]
-atlas = ExtResource("3_8ses5")
+atlas = ExtResource("3_gpkvs")
 region = Rect2(17, 8, 30, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vi5r7"]
@@ -15,9 +16,9 @@ size = Vector2(50, 50)
 
 [node name="CannonTower" type="Area2D" unique_id=361768240]
 collision_layer = 0
-script = ExtResource("1_8ses5")
+script = ExtResource("1_3dq40")
 
-[node name="FireZone" parent="." unique_id=1097119525 node_paths=PackedStringArray("_actor", "_hoverZone") instance=ExtResource("2_kmt38")]
+[node name="FireZone" parent="." unique_id=223905914 node_paths=PackedStringArray("_actor", "_hoverZone") instance=ExtResource("2_q30r1")]
 _actor = NodePath("..")
 _hoverZone = NodePath("../HoverZone")
 
@@ -25,14 +26,14 @@ _hoverZone = NodePath("../HoverZone")
 texture = SubResource("AtlasTexture_hg6ye")
 offset = Vector2(0, -12)
 
-[node name="Cannon" parent="." unique_id=66201842 instance=ExtResource("4_8ses5")]
+[node name="Cannon" parent="." unique_id=66201842 instance=ExtResource("4_te44y")]
 position = Vector2(-1.9073486e-06, -27.999992)
+ProjectileScene = ExtResource("5_ics7q")
 
 [node name="ReloadTimer" type="Timer" parent="." unique_id=590707709]
 wait_time = 0.8
 
-[node name="HoverZone" type="Area2D" parent="." unique_id=1091094413]
-script = ExtResource("5_kmt38")
+[node name="HoverZone" parent="." unique_id=493361886 instance=ExtResource("5_kmt38")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HoverZone" unique_id=684574862]
 position = Vector2(0.5, 0)

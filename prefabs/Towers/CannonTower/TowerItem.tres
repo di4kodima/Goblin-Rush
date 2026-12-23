@@ -1,17 +1,17 @@
-[gd_resource type="Resource" script_class="TowerItem" format=3 uid="uid://cat7ju12mdolc"]
+[gd_resource type="Resource" script_class="TowerItem" format=3 uid="uid://b30p6foeff2lu"]
 
-[ext_resource type="Texture2D" uid="uid://duskc4m14lhks" path="res://assets/CannonTower.png" id="1_oss5o"]
-[ext_resource type="PackedScene" uid="uid://cel4720djxjn1" path="res://prefabs/Towers/CannonTower/CannonTower.tscn" id="2_i6cqc"]
-[ext_resource type="Script" uid="uid://m1c66stccn5b" path="res://prefabs/Towers/TowerItem.cs" id="3_8nxr7"]
+[ext_resource type="Texture2D" uid="uid://duskc4m14lhks" path="res://Assets/CannonTower.png" id="1_0tcfn"]
+[ext_resource type="PackedScene" uid="uid://bgyp1lmq7qjbo" path="res://Prefabs/Towers/CannonTower/CannonTower.tscn" id="2_bpivx"]
+[ext_resource type="Script" uid="uid://m1c66stccn5b" path="res://Prefabs/Towers/TowerItem.cs" id="3_5mgy4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7g1cb"]
-atlas = ExtResource("1_oss5o")
+atlas = ExtResource("1_0tcfn")
 region = Rect2(17, 0, 31, 64)
 
 [resource]
-script = ExtResource("3_8nxr7")
+script = ExtResource("3_5mgy4")
 Name = "Башня с пушкой"
 Cost = 60
 Icon = SubResource("AtlasTexture_7g1cb")
-TowerScene = ExtResource("2_i6cqc")
+TowerScene = ExtResource("2_bpivx")
 metadata/_custom_type_script = "uid://m1c66stccn5b"

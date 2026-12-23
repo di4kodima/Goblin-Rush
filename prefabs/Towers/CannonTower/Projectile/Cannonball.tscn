@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://4pgodfacssyt"]
+[gd_scene format=3 uid="uid://32yipywicer1"]
 
-[ext_resource type="Script" uid="uid://bx5ld4dux5bck" path="res://prefabs/Towers/CannonTower/Projectile/Projectile.cs" id="1_cf25t"]
-[ext_resource type="Texture2D" uid="uid://bipmf1ijsg8jk" path="res://assets/projectile.png" id="1_xoq4d"]
+[ext_resource type="Script" uid="uid://cqnfnqqxpj43h" path="res://prefabs/Towers/CannonTower/Projectile/Cannonball.cs" id="1_h7luf"]
+[ext_resource type="Texture2D" uid="uid://bipmf1ijsg8jk" path="res://assets/projectile.png" id="2_31234"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vi5r7"]
 radius = 2.0
@@ -43,15 +43,15 @@ _data = {
 &"projectile_rotate": SubResource("Animation_85ghs")
 }
 
-[node name="Projectile" type="CharacterBody2D" unique_id=1142927195]
+[node name="Cannonball" type="CharacterBody2D" unique_id=1142927195]
 collision_layer = 0
 up_direction = Vector2(1, 0)
-script = ExtResource("1_cf25t")
+script = ExtResource("1_h7luf")
 Speed = 500
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1819655561]
 scale = Vector2(0.92, 0.92)
-texture = ExtResource("1_xoq4d")
+texture = ExtResource("2_31234")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=54957525]
 scale = Vector2(2.165244, 2.165244)

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://irobu14lrura"]
+
+[ext_resource type="AudioStream" uid="uid://qlxq836s328u" path="res://Assets/Audio/bow_pull.mp3" id="1_kk0o2"]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" unique_id=1418399478]
+stream = ExtResource("1_kk0o2")

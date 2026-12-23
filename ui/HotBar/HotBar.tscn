@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://bvtvldkpgh5aa"]
 
 [ext_resource type="Script" uid="uid://d4k682weftwpw" path="res://ui/HotBar/HotBar.cs" id="1_dwgog"]
-[ext_resource type="Resource" uid="uid://cat7ju12mdolc" path="res://prefabs/Towers/CannonTower/TowerItem.tres" id="2_0xj3w"]
+[ext_resource type="Resource" uid="uid://cat7ju12mdolc" path="res://prefabs/Towers/ArchTower/TowerItem.tres" id="2_0xj3w"]
 [ext_resource type="PackedScene" uid="uid://kp7q2hxr40bp" path="res://ui/HotBar/HotBarButton.tscn" id="2_dwgog"]
+[ext_resource type="Resource" uid="uid://b30p6foeff2lu" path="res://prefabs/Towers/CannonTower/TowerItem.tres" id="3_phn25"]
 
 [node name="HotBar" type="FlowContainer" unique_id=1228404661]
 anchors_preset = 12
@@ -17,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 script = ExtResource("1_dwgog")
-Items = [ExtResource("2_0xj3w")]
+Items = [ExtResource("2_0xj3w"), ExtResource("3_phn25")]
 
 [node name="Button" parent="." unique_id=1413021553 instance=ExtResource("2_dwgog")]
 layout_mode = 2

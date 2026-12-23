@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://ddj0pr5bqmwpp"]
+[gd_scene format=3 uid="uid://cc0mb2j6bq05i"]
 
-[ext_resource type="Texture2D" uid="uid://bmtpucp8v1rlc" path="res://assets/Particle.png" id="1_2j51h"]
+[ext_resource type="Texture2D" uid="uid://bmtpucp8v1rlc" path="res://assets/Particle.png" id="1_dakch"]
 
 [sub_resource type="Curve" id="Curve_ah5qx"]
 _data = [Vector2(0.021459222, 0.88392866), 0.0, 0.0, 0, 0, Vector2(1, 0.34821433), 0.0, 0.0, 0, 0]
@@ -64,7 +64,7 @@ alpha_curve = SubResource("CurveTexture_ikwxm")
 emitting = false
 amount = 30
 sub_emitter = NodePath("GPUParticles2D")
-texture = ExtResource("1_2j51h")
+texture = ExtResource("1_dakch")
 lifetime = 0.2
 one_shot = true
 randomness = 0.2
@@ -74,7 +74,7 @@ process_material = SubResource("ParticleProcessMaterial_c1u65")
 [node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=893582983]
 emitting = false
 amount = 50
-texture = ExtResource("1_2j51h")
+texture = ExtResource("1_dakch")
 lifetime = 0.3
 one_shot = true
 process_material = SubResource("ParticleProcessMaterial_7myji")

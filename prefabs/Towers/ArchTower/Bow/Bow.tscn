@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://lwof6rqkojro"]
+
+[ext_resource type="Texture2D" uid="uid://c5xxweommmm6r" path="res://Assets/Animations/Bow_anim.png" id="1_4ur75"]
+[ext_resource type="Script" uid="uid://dd2ijta4n1utq" path="res://Prefabs/Towers/ArchTower/Bow/Bow.cs" id="2_s6gim"]
+[ext_resource type="PackedScene" uid="uid://4pgodfacssyt" path="res://Prefabs/Towers/ArchTower/Projectile/Arch.tscn" id="3_6koxa"]
+[ext_resource type="AudioStream" uid="uid://qlxq836s328u" path="res://Assets/Audio/bow_pull.mp3" id="4_too8g"]
+[ext_resource type="AudioStream" uid="uid://dkf3rgnig8ehq" path="res://Assets/Audio/bow_shot.mp3" id="5_ee6tf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6koxa"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(0, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsp7m"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(23, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_too8g"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(46, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ee6tf"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(69, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fp58d"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(92, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pk7db"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(115, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsgln"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(138, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71m0a"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(161, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvpjx"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(184, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdomc"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(207, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtycn"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(207, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2qhu3"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(253, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fyak"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(230, 0, 23, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fojio"]
+atlas = ExtResource("1_4ur75")
+region = Rect2(276, 0, 23, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vi5r7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6koxa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsp7m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_too8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ee6tf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fp58d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pk7db")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsgln")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71m0a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvpjx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdomc")
+}],
+"loop": 0,
+"name": &"pull",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtycn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2qhu3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fyak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fojio")
+}],
+"loop": 0,
+"name": &"shot",
+"speed": 4.0
+}]
+
+[sub_resource type="Animation" id="Animation_too8g"]
+resource_name = "pull"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"pull"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5, 0.6, 0.70000005, 0.8000001, 0.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_too8g")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="Animation" id="Animation_ee6tf"]
+resource_name = "shot"
+length = 0.36666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"shot"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 3]
+}
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("5_ee6tf")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fp58d"]
+_data = {
+&"pull": SubResource("Animation_too8g"),
+&"shot": SubResource("Animation_ee6tf")
+}
+
+[node name="Bow" type="AnimatedSprite2D" unique_id=198829910]
+sprite_frames = SubResource("SpriteFrames_vi5r7")
+animation = &"shot"
+frame = 3
+offset = Vector2(0, -5)
+script = ExtResource("2_s6gim")
+ProjectileScene = ExtResource("3_6koxa")
+
+[node name="ShotPoint" type="Marker2D" parent="." unique_id=1337575729]
+unique_name_in_owner = true
+position = Vector2(0, -12)
+
+[node name="AudioPlayer" type="AudioStreamPlayer2D" parent="." unique_id=747097535]
+unique_name_in_owner = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1850079052]
+unique_name_in_owner = true
+libraries/ = SubResource("AnimationLibrary_fp58d")

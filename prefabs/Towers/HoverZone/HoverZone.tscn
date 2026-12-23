@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://llxtawct13vu"]
+
+[ext_resource type="Script" uid="uid://r20ojawd15p2" path="res://prefabs/Towers/HoverZone/HoverZone.cs" id="1_8yok8"]
+
+[node name="HoverZone" type="Area2D" unique_id=493361886]
+script = ExtResource("1_8yok8")

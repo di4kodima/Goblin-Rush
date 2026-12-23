@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dgvunwt4a378"]
+
+[ext_resource type="Script" uid="uid://dvojhko8b7njy" path="res://prefabs/Towers/FireZone/FireZone.cs" id="1_hrl3q"]
+[ext_resource type="Script" uid="uid://dgvv2pug0onhf" path="res://prefabs/Towers/FireZone/RangeIndicator.cs" id="2_kftpe"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_twmd7"]
+radius = 100.0
+
+[node name="FireZone" type="CollisionShape2D" unique_id=223905914]
+shape = SubResource("CircleShape2D_twmd7")
+script = ExtResource("1_hrl3q")
+
+[node name="RangeIndicator" type="Node2D" parent="." unique_id=1976860680]
+script = ExtResource("2_kftpe")
