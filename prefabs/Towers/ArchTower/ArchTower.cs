@@ -3,6 +3,7 @@ using Godot;
 public partial class ArchTower : Tower
 {
 	private Bow _bow;
+	public Bow Bow => _bow;
 	private Enemy _targetEnemy;
 
 	public override void _Ready()

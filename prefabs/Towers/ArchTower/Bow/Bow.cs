@@ -37,6 +37,7 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 		_audioPlayer = GetNode<AudioStreamPlayer2D>("%AudioPlayer");
 		ShotPoint = GetNode<Marker2D>("%ShotPoint");
 		_animationPlayer.AnimationFinished += OnAnimationFinished;
+		Pull();
 	}
 
 	public override void _ExitTree()
@@ -53,6 +54,18 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 			return;
 		}
 		_animationPlayer.Play("pull");
+	}
+
+	public void ResetPull()
+	{
+		_animationPlayer.Stop();
+		_IsStretched = false;
+	}
+
+	public void ResetAndPull()
+	{
+		ResetPull();
+		Pull();
 	}
 
 	public void AimTowards(Vector2 targetGlobalPos, double delta, float turnSpeedRadPerSec = 8f)
@@ -136,6 +149,5 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 
 	public void OnTowerStateChanged(TowerItemState state)
 	{
-		if (state == TowerItemState.PLACED) Pull();
 	}
 }

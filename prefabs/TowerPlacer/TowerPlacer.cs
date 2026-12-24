@@ -13,6 +13,7 @@ public partial class TowerPlacer : Node2D
 	public float MaxDistanceFromCenter { get; set; } = 20f;
 
 	private readonly HashSet<Vector2I> _occupiedCells = new();
+	private TowerItem _selectedTowerItem;
 	private Tower _activePreview;
 	private Vector2 _lastPreviewPos = new(float.MinValue, float.MinValue);
 
@@ -35,17 +36,29 @@ public partial class TowerPlacer : Node2D
 
 	private void OnSelectedTowerChanged(TowerItem item)
 	{
-		DestroyPreview();
+		_selectedTowerItem = item;
 
+		DestroyPreview();
 		if (item == null || TowersContainer == null)
 			return;
 
 		PackedScene previewScene = item.TowerScene;
+
 		if (previewScene == null)
 		{
 			GD.PushError($"У ресурса '{item.ResourcePath}' не задана сцена башни.");
 			return;
 		}
+
+		CreatePreview(previewScene);
+	}
+
+	private void CreatePreview(PackedScene previewScene)
+	{
+		DestroyPreview();
+
+		if (previewScene == null || TowersContainer == null)
+			return;
 
 		Node instance = previewScene.Instantiate();
 		if (instance is not Tower preview)
@@ -114,13 +127,15 @@ public partial class TowerPlacer : Node2D
 				if (!canPlace)
 					return;
 
-				var tower = selectedItem.TowerScene.Instantiate<Tower>();
-				TowersContainer.AddChild(tower);
+				var tower = _activePreview;
 				tower.SetTowerItemState(TowerItemState.PLACED);
 				tower.GlobalPosition = cellCenterGlobal;
+				_activePreview.Modulate = new Color(1, 1, 1);
+				_activePreview = null;
 
 				_occupiedCells.Add(cell);
 
+				CreatePreview(_selectedTowerItem.TowerScene);
 				// Передаём центр клетки и актуальный canPlace (теперь false, так как клетка занята)
 				UpdatePreview(cellCenterGlobal, hasTile && CanPlaceAt(cell));
 				Player.Instance.Wallet.Spend(selectedItem.Cost);
@@ -147,6 +162,12 @@ public partial class TowerPlacer : Node2D
 
 		_lastPreviewPos = globalPos;
 		_activePreview.GlobalPosition = globalPos;
+
+		if (_activePreview is ArchTower archTower)
+		{
+			if (canPlace) archTower.Bow.ResetAndPull();
+			else archTower.Bow.ResetPull();
+		}
 	}
 
 	private void HidePreview()
