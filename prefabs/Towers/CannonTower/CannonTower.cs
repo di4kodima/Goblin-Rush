@@ -4,8 +4,10 @@ public partial class CannonTower : Tower
 {
 	private Cannon _cannon;
 	private Enemy _targetEnemy;
+	private Timer _reloadTimer;
 
-	public override void _Ready()
+
+    public override void _Ready()
 	{
 		_reloadTimer = GetNodeOrNull<Timer>("ReloadTimer");
 		_cannon = GetNode<Cannon>("Cannon");
@@ -31,7 +33,7 @@ public partial class CannonTower : Tower
 		_cannon.AimTowards(_targetEnemy.GlobalPosition, delta, turnSpeedRadPerSec: 8f);
 	}
 
-	protected override void OnReloadTimerTimeout()
+	protected void OnReloadTimerTimeout()
 	{
 		_targetEnemy = _fireZone.GetNextValidTarget();
 

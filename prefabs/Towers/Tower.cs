@@ -1,26 +1,17 @@
 using Godot;
+using System;
 
 public abstract partial class Tower : Area2D
 {
   [Export] public float Damage { get; set; } = 25f;
   protected TowerItemState _towerItemState = TowerItemState.PREVIEW;
-  protected Timer _reloadTimer;
   protected FireZone _fireZone;
-
+    public event Action Placed;
 
   public void SetTowerItemState(TowerItemState state)
   {
     _towerItemState = state;
     ApplyStateToChildren(this, state);
-
-    if (state == TowerItemState.PLACED)
-    {
-      _reloadTimer?.Start();
-    }
-    else
-    {
-      _reloadTimer?.Stop();
-    }
   }
 
   private static void ApplyStateToChildren(Node root, TowerItemState state)
@@ -34,8 +25,6 @@ public abstract partial class Tower : Area2D
       ApplyStateToChildren(child, state);
     }
   }
-
-  abstract protected void OnReloadTimerTimeout();
 }
 
 public interface ITowerStateListener

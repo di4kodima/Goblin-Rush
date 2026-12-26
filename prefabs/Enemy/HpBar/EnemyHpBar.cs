@@ -10,6 +10,9 @@ public partial class EnemyHpBar : Node
 		_hpBar = GetNode<HpBar>("HpBar");
 		_healthComponent = GetParent().GetNode<HealthComponent>("HealthComponent");
 		_healthComponent.HpUpdated += OnHpUpdated;
+		
+		_hpBar.MaxValue = _healthComponent.MaxHp;
+	
 	}
 
 	public override void _ExitTree()

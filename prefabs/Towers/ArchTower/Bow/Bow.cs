@@ -6,6 +6,9 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 	[Export(PropertyHint.Range, "0,1,")] float ROTATION_DURATION = 0.2f;
 	private AudioStreamPlayer2D _audioPlayer;
 	private AnimationPlayer _animationPlayer;
+	private bool _canShoot;
+	[Export]
+	private FireZone _fireZone;
 	private AnimationPlayer _getAnimationPlayer
 	{
 		get
@@ -28,8 +31,17 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 	private const float SpriteAngleOffset = (float)Math.PI / 2;
 	private bool _IsStretched = false;
 
+	private float _reloadScale;
+	[Export]
+    public float ReloadScale {
+		get => _reloadScale;
+        set
+		{
+			_reloadScale = value;
+		}
+	}
 
-	private Enemy _pendingTarget;
+    private Enemy _pendingTarget;
 
 	public override void _Ready()
 	{
@@ -39,6 +51,20 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 		_animationPlayer.AnimationFinished += OnAnimationFinished;
 		Pull();
 	}
+
+    public override void _Process(double delta)
+    {
+		if (!_canShoot)
+			return;
+
+		var _targetEnemy = _fireZone.GetNextValidTarget();
+		if (_targetEnemy == null)
+			return;
+        AimTowards(_targetEnemy.GlobalPosition, delta, turnSpeedRadPerSec: 8f);
+        if (IsAimedAt(_targetEnemy.GlobalPosition, maxAngleErrorRad: 0.30f))
+            Shot(_targetEnemy);
+        base._Process(delta);
+    }
 
 	public override void _ExitTree()
 	{
@@ -53,6 +79,7 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 		{
 			return;
 		}
+		_animationPlayer.SpeedScale = _reloadScale;
 		_animationPlayer.Play("pull");
 	}
 
@@ -103,7 +130,7 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 		{
 			return;
 		}
-
+		_animationPlayer.SpeedScale = _reloadScale;
 		_animationPlayer.Play("shot");
 		SpawnProjectile();
 	}
@@ -149,5 +176,8 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 
 	public void OnTowerStateChanged(TowerItemState state)
 	{
+		if (state == TowerItemState.PLACED)
+			_canShoot = true;
+		else _canShoot = false;
 	}
 }

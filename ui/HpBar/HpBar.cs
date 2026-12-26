@@ -6,6 +6,17 @@ public partial class HpBar : PanelContainer
 	[Export(PropertyHint.Range, "0,1,")] float ANIMATION_DURATION = 0.3f;
 	[Export] float min_value = 0.0f;
 	[Export] float max_value = 100.0f;
+
+	public float MaxValue { get => max_value;
+		set
+		{
+			if (value <= min_value)
+				return;
+            Value = Math.Min(_value, value);
+			max_value = value;
+		}
+	}
+
 	[Export] bool isAnim = true;
 	private float _value = 0.0f;
 
