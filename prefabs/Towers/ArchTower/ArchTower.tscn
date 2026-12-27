@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://cel4720djxjn1"]
+[gd_scene format=3 uid="uid://cdbue3c2ae6tt"]
 
 [ext_resource type="Script" uid="uid://bvk7w5lnmqr1y" path="res://Prefabs/Towers/ArchTower/ArchTower.cs" id="1_xydve"]
 [ext_resource type="PackedScene" uid="uid://dgvunwt4a378" path="res://Prefabs/Towers/FireZone/FireZone.tscn" id="2_xydve"]

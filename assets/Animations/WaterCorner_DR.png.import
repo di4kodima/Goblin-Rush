@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlj6os4io5i2s"
-path="res://.godot/imported/WaterCorner_DR.png-657cc2d8f5b85242f23322e6e6981081.ctex"
+path="res://.godot/imported/WaterCorner_DR.png-98ef07f0cbcda7571a2ca20ce43334ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Animations/WaterCorner_DR.png"
-dest_files=["res://.godot/imported/WaterCorner_DR.png-657cc2d8f5b85242f23322e6e6981081.ctex"]
+source_file="res://assets/Animations/WaterCorner_DR.png"
+dest_files=["res://.godot/imported/WaterCorner_DR.png-98ef07f0cbcda7571a2ca20ce43334ac.ctex"]
 
 [params]
 

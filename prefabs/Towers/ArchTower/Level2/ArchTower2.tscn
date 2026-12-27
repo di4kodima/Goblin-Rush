@@ -35,10 +35,11 @@ z_index = 1
 texture = ExtResource("5_uo8ak")
 offset = Vector2(0, -5)
 
-[node name="Bow" parent="Tower" unique_id=66201842 node_paths=PackedStringArray("_actor") instance=ExtResource("6_x53xa")]
+[node name="Bow" parent="Tower" unique_id=66201842 node_paths=PackedStringArray("_actor", "_fireZone") instance=ExtResource("6_x53xa")]
 position = Vector2(0, -23)
 autoplay = "default"
 _actor = NodePath("../..")
+_fireZone = NodePath("../../FireZone")
 
 [node name="ReloadTimer" type="Timer" parent="." unique_id=590707709]
 wait_time = 0.5

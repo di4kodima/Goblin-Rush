@@ -36,8 +36,6 @@ public abstract partial class Tower : Area2D
     }
   }
 
-  abstract protected void OnReloadTimerTimeout();
-
   public void Sell()
   {
     if (TowerPlacer.Instance.ReleasePosition(this))
