@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctqspm17mx5qu"
-path="res://.godot/imported/Water_LD_anim.png-b5d6554a1d9fc807237fdbdabfdb62a0.ctex"
+path="res://.godot/imported/Water_LD_anim.png-ff27fde4959a5c2c28ec681b588a2485.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Animations/Water_LD_anim.png"
-dest_files=["res://.godot/imported/Water_LD_anim.png-b5d6554a1d9fc807237fdbdabfdb62a0.ctex"]
+source_file="res://Assets/Animations/Water_LD_anim.png"
+dest_files=["res://.godot/imported/Water_LD_anim.png-ff27fde4959a5c2c28ec681b588a2485.ctex"]
 
 [params]
 

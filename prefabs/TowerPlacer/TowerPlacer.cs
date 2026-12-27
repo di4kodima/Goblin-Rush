@@ -168,12 +168,6 @@ public partial class TowerPlacer : Node2D
 
 		_lastPreviewPos = globalPos;
 		_activePreview.GlobalPosition = globalPos;
-
-		if (_activePreview is ArchTower archTower)
-		{
-			if (canPlace) archTower.Bow?.ResetAndPull();
-			else archTower.Bow?.ResetPull();
-		}
 	}
 
 	private void HidePreview()

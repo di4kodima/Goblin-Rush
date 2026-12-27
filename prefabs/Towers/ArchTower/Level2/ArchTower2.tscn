@@ -13,7 +13,7 @@ size = Vector2(52, 62)
 [node name="ArchTower2" type="Area2D" unique_id=361768240 node_paths=PackedStringArray("FireZone")]
 collision_layer = 0
 script = ExtResource("1_3jbyl")
-Damage = 40.0
+Damage = 20.0
 FireZone = NodePath("FireZone")
 
 [node name="UiController" parent="." unique_id=731327993 node_paths=PackedStringArray("_actor", "_hoverZone") instance=ExtResource("2_haamo")]

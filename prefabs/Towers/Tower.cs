@@ -1,4 +1,5 @@
 using Godot;
+using System;
 
 public abstract partial class Tower : Area2D
 {
@@ -9,7 +10,6 @@ public abstract partial class Tower : Area2D
   public TowerItem UpgradeNext => _upgradeNext;
 
   protected TowerItemState _towerItemState = TowerItemState.PREVIEW;
-  protected Timer _reloadTimer;
   protected FireZone _fireZone;
 
   public void Setup(int Cost, TowerItem UpgradeNext)
@@ -22,15 +22,6 @@ public abstract partial class Tower : Area2D
   {
     _towerItemState = state;
     ApplyStateToChildren(this, state);
-
-    if (state == TowerItemState.PLACED)
-    {
-      _reloadTimer?.Start();
-    }
-    else
-    {
-      _reloadTimer?.Stop();
-    }
   }
 
   private static void ApplyStateToChildren(Node root, TowerItemState state)

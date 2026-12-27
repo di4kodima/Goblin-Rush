@@ -39,7 +39,8 @@ public partial class UiController : Node, ITowerStateListener
 	{
 		CloseMenu();
 		if (_closeTimer != null && IsInstanceValid(_closeTimer))
-			_closeTimer.Timeout -= OnCloseTimerTimeout;
+			_closeTimer.Stop();
+		_closeTimer.Timeout -= OnCloseTimerTimeout;
 
 		if (_hoverZone != null && IsInstanceValid(_hoverZone))
 		{

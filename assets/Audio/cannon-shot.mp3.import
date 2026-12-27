@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://ch8oefi3pyk1g"
-path="res://.godot/imported/cannon-shot.mp3-b5c4cfc6e7afcd7c804fb74f5040fad5.mp3str"
+path="res://.godot/imported/cannon-shot.mp3-bd3ad5b19315bd975a49c03eabb3b750.mp3str"
 
 [deps]
 
-source_file="res://assets/Audio/cannon-shot.mp3"
-dest_files=["res://.godot/imported/cannon-shot.mp3-b5c4cfc6e7afcd7c804fb74f5040fad5.mp3str"]
+source_file="res://Assets/Audio/cannon-shot.mp3"
+dest_files=["res://.godot/imported/cannon-shot.mp3-bd3ad5b19315bd975a49c03eabb3b750.mp3str"]
 
 [params]
 

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c07cvnuisx788"]
+
+[ext_resource type="Script" uid="uid://n2t3tx8tanom" path="res://Prefabs/Towers/ArchTower/Projectile/Arrow.cs" id="1_psrfy"]
+[ext_resource type="Texture2D" uid="uid://syyt614wvrda" path="res://Assets/Arrow.png" id="2_pyxhj"]
+
+[node name="Projectile" type="CharacterBody2D" unique_id=1142927195]
+collision_layer = 0
+script = ExtResource("1_psrfy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1819655561]
+rotation = 1.5707964
+scale = Vector2(0.92, 0.92)
+texture = ExtResource("2_pyxhj")
