@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Events="*uid://mdq6u27mjjer"
 Globals="*uid://cmh7kpe2ctaqp"
+RadialMenu="*uid://cct3xu5bbgoll"
 
 [display]
 

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TowerItem" format=3 uid="uid://ci5tqdtmumk4i"]
+
+[ext_resource type="Script" uid="uid://m1c66stccn5b" path="res://prefabs/Towers/TowerItem.cs" id="1_4gb0w"]
+[ext_resource type="Texture2D" uid="uid://ch1lc2nqukfnw" path="res://assets/ArchTower_2.png" id="1_daw8t"]
+[ext_resource type="PackedScene" uid="uid://d751j1ipnal8" path="res://prefabs/Towers/ArchTower/Level2/ArchTower2.tscn" id="2_pnmge"]
+
+[resource]
+script = ExtResource("1_4gb0w")
+Name = "Башня лучников 2"
+Cost = 100
+Icon = ExtResource("1_daw8t")
+TowerScene = ExtResource("2_pnmge")
+metadata/_custom_type_script = "uid://m1c66stccn5b"

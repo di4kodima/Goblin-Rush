@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://d751j1ipnal8"]
+
+[ext_resource type="Script" uid="uid://bvk7w5lnmqr1y" path="res://prefabs/Towers/ArchTower/ArchTower.cs" id="1_3jbyl"]
+[ext_resource type="PackedScene" uid="uid://cy8o6bhcvyuy0" path="res://prefabs/Towers/utils/UiController/UiController.tscn" id="2_haamo"]
+[ext_resource type="PackedScene" uid="uid://llxtawct13vu" path="res://prefabs/Towers/utils/HoverZone/HoverZone.tscn" id="3_1di4x"]
+[ext_resource type="PackedScene" uid="uid://dgvunwt4a378" path="res://prefabs/Towers/utils/FireZone/FireZone.tscn" id="4_htmui"]
+[ext_resource type="Texture2D" uid="uid://ch1lc2nqukfnw" path="res://assets/ArchTower_2.png" id="5_uo8ak"]
+[ext_resource type="PackedScene" uid="uid://lwof6rqkojro" path="res://prefabs/Towers/ArchTower/Bow/Bow.tscn" id="6_x53xa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vi5r7"]
+size = Vector2(52, 62)
+
+[node name="ArchTower2" type="Area2D" unique_id=361768240]
+collision_layer = 0
+script = ExtResource("1_3jbyl")
+Damage = 40.0
+
+[node name="UiController" parent="." unique_id=731327993 node_paths=PackedStringArray("_actor", "_hoverZone") instance=ExtResource("2_haamo")]
+_actor = NodePath("..")
+_hoverZone = NodePath("../HoverZone")
+
+[node name="HoverZone" parent="." unique_id=493361886 instance=ExtResource("3_1di4x")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HoverZone" unique_id=684574862]
+position = Vector2(-1, -5)
+shape = SubResource("RectangleShape2D_vi5r7")
+
+[node name="FireZone" parent="." unique_id=1097119525 node_paths=PackedStringArray("_actor", "_hoverZone") instance=ExtResource("4_htmui")]
+_actor = NodePath("..")
+_hoverZone = NodePath("../HoverZone")
+
+[node name="Tower" type="Sprite2D" parent="." unique_id=355654628]
+z_index = 1
+texture = ExtResource("5_uo8ak")
+offset = Vector2(0, -5)
+
+[node name="Bow" parent="Tower" unique_id=66201842 node_paths=PackedStringArray("_actor") instance=ExtResource("6_x53xa")]
+position = Vector2(0, -23)
+autoplay = "default"
+_actor = NodePath("../..")
+
+[node name="ReloadTimer" type="Timer" parent="." unique_id=590707709]
+wait_time = 0.5

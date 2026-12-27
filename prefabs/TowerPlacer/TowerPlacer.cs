@@ -12,6 +12,8 @@ public partial class TowerPlacer : Node2D
 	[Export(PropertyHint.Range, "0,32,1")]
 	public float MaxDistanceFromCenter { get; set; } = 20f;
 
+	public static TowerPlacer Instance { get; private set; }
+
 	private readonly HashSet<Vector2I> _occupiedCells = new();
 	private TowerItem _selectedTowerItem;
 	private Tower _activePreview;
@@ -22,12 +24,14 @@ public partial class TowerPlacer : Node2D
 		if (HotBar == null)
 			return;
 
+		Instance = this;
 		HotBar.SelectedTowerChanged += OnSelectedTowerChanged;
 		OnSelectedTowerChanged(HotBar.SelectedItem);
 	}
 
 	public override void _ExitTree()
 	{
+		Instance = null;
 		if (HotBar != null)
 		{
 			HotBar.SelectedTowerChanged -= OnSelectedTowerChanged;
@@ -42,20 +46,19 @@ public partial class TowerPlacer : Node2D
 		if (item == null || TowersContainer == null)
 			return;
 
-		PackedScene previewScene = item.TowerScene;
-
-		if (previewScene == null)
+		if (item.TowerScene == null)
 		{
 			GD.PushError($"У ресурса '{item.ResourcePath}' не задана сцена башни.");
 			return;
 		}
 
-		CreatePreview(previewScene);
+		CreatePreview(_selectedTowerItem);
 	}
 
-	private void CreatePreview(PackedScene previewScene)
+	private void CreatePreview(TowerItem towerItem)
 	{
 		DestroyPreview();
+		PackedScene previewScene = towerItem.TowerScene;
 
 		if (previewScene == null || TowersContainer == null)
 			return;
@@ -68,6 +71,7 @@ public partial class TowerPlacer : Node2D
 			return;
 		}
 
+		preview.Setup(towerItem.Cost, towerItem.UpgradeNext);
 		_activePreview = preview;
 		_activePreview.SetTowerItemState(TowerItemState.PREVIEW);
 		_activePreview.Visible = false;
@@ -90,6 +94,14 @@ public partial class TowerPlacer : Node2D
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
+		if (@event is InputEventMouseButton mouseEvent1
+			&& mouseEvent1.Pressed && mouseEvent1.ButtonIndex == MouseButton.Right)
+		{
+			DestroyPreview();
+			HotBar.Instance?.ResetActiveButton();
+			GetViewport().SetInputAsHandled();
+		}
+
 		TowerItem selectedItem = HotBar?.SelectedItem;
 		if (selectedItem?.TowerScene == null || GroundLayer == null || TowersContainer == null)
 			return;
@@ -130,21 +142,15 @@ public partial class TowerPlacer : Node2D
 				var tower = _activePreview;
 				tower.SetTowerItemState(TowerItemState.PLACED);
 				tower.GlobalPosition = cellCenterGlobal;
-				_activePreview.Modulate = new Color(1, 1, 1);
+				_activePreview.Modulate = Colors.White;
 				_activePreview = null;
 
 				_occupiedCells.Add(cell);
 
-				CreatePreview(_selectedTowerItem.TowerScene);
+				CreatePreview(_selectedTowerItem);
 				// Передаём центр клетки и актуальный canPlace (теперь false, так как клетка занята)
 				UpdatePreview(cellCenterGlobal, hasTile && CanPlaceAt(cell));
 				Player.Instance.Wallet.Spend(selectedItem.Cost);
-			}
-			else if (mouseEvent.ButtonIndex == MouseButton.Right)
-			{
-				DestroyPreview();
-				HotBar.Instance?.ResetActiveButton();
-				GetViewport().SetInputAsHandled();
 			}
 		}
 	}
@@ -165,8 +171,8 @@ public partial class TowerPlacer : Node2D
 
 		if (_activePreview is ArchTower archTower)
 		{
-			if (canPlace) archTower.Bow.ResetAndPull();
-			else archTower.Bow.ResetPull();
+			if (canPlace) archTower.Bow?.ResetAndPull();
+			else archTower.Bow?.ResetPull();
 		}
 	}
 
@@ -190,5 +196,42 @@ public partial class TowerPlacer : Node2D
 
 		Variant buildable = data.GetCustomData("canBuild");
 		return buildable.VariantType == Variant.Type.Bool && buildable.AsBool();
+	}
+
+	public bool ReleasePosition(Tower tower)
+	{
+		Vector2I cell = GroundLayer.LocalToMap(GroundLayer.ToLocal(tower.GlobalPosition));
+		if (_occupiedCells.Remove(cell))
+		{
+			tower.QueueFree();
+			return true;
+		}
+		return false;
+	}
+
+	public Tower UpgradeTower(Tower tower, TowerItem upgradeNext)
+	{
+		if (upgradeNext == null) return null;
+
+		PackedScene upgradeTowerScene = upgradeNext.TowerScene;
+
+		if (upgradeTowerScene == null || TowersContainer == null)
+			return null;
+
+		Node instance = upgradeTowerScene.Instantiate();
+		if (instance is not Tower upgradeTower)
+		{
+			GD.PushError($"Корневой узел сцены '{upgradeTowerScene.ResourcePath}' должен наследоваться от Tower.");
+			instance.QueueFree();
+			return null;
+		}
+
+		upgradeTower.Setup(upgradeNext.Cost, upgradeNext.UpgradeNext);
+		upgradeTower.GlobalPosition = tower.GlobalPosition;
+		upgradeTower.Visible = true;
+		TowersContainer.AddChild(upgradeTower);
+		upgradeTower.SetTowerItemState(TowerItemState.PLACED);
+		tower.QueueFree();
+		return upgradeTower;
 	}
 }

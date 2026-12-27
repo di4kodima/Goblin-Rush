@@ -128,6 +128,7 @@ public partial class HotBar : Node
 	{
 		foreach (Button button in _buttons)
 		{
+			GD.Print(button.ButtonPressed);
 			if (!button.ButtonPressed) continue;
 			button.ButtonPressed = false;
 			return;

@@ -3,6 +3,7 @@ using System;
 
 public partial class Cannon : Sprite2D, ITowerWeapon
 {
+	[Export] Tower _actor;
 	[Export(PropertyHint.Range, "0,1,")] float ROTATION_DURATION = 0.2f;
 	private GpuParticles2D _shotParticles;
 	private AudioStreamPlayer2D _audioPlayer;
@@ -61,7 +62,7 @@ public partial class Cannon : Sprite2D, ITowerWeapon
 
 		if (instance is Cannonball projectile)
 		{
-			projectile.setup(spawnPos, angle, target, target.GlobalPosition);
+			projectile.setup(spawnPos, angle, target, target.GlobalPosition, _actor.Damage);
 		}
 	}
 }

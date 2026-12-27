@@ -3,6 +3,7 @@ using System;
 
 public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 {
+	[Export] Tower _actor;
 	[Export(PropertyHint.Range, "0,1,")] float ROTATION_DURATION = 0.2f;
 	private AudioStreamPlayer2D _audioPlayer;
 	private AnimationPlayer _animationPlayer;
@@ -143,7 +144,7 @@ public partial class Bow : AnimatedSprite2D, ITowerWeapon, ITowerStateListener
 
 		if (instance is Arrow projectile)
 		{
-			projectile.setup(target);
+			projectile.setup(target, _actor.Damage);
 		}
 	}
 

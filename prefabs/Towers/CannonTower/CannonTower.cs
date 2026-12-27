@@ -8,7 +8,7 @@ public partial class CannonTower : Tower
 	public override void _Ready()
 	{
 		_reloadTimer = GetNodeOrNull<Timer>("ReloadTimer");
-		_cannon = GetNode<Cannon>("Cannon");
+		_cannon = GetNode<Cannon>("Tower/Cannon");
 		_fireZone = GetNode<FireZone>("FireZone");
 
 		if (_reloadTimer != null) _reloadTimer.Timeout += OnReloadTimerTimeout;

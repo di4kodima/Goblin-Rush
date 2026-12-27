@@ -20,6 +20,7 @@ public partial class Wallet : Node
 			_value = Math.Max(0, value);
 			Globals.Instance.SyncPlayerCoins();
 			HotBar.Instance?.UpdateTowerButtons();
+			RadialMenu.Instance?.UpdateUpgradeButton();
 		}
 	}
 

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cy8o6bhcvyuy0"]
+
+[ext_resource type="Script" uid="uid://3ajre3khbnh8" path="res://prefabs/Towers/utils/UiController/UiController.cs" id="1_gomgp"]
+
+[node name="UiController" type="Node" unique_id=731327993]
+script = ExtResource("1_gomgp")

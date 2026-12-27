@@ -3,10 +3,19 @@ using Godot;
 public abstract partial class Tower : Area2D
 {
   [Export] public float Damage { get; set; } = 25f;
+  private int _cost;
+  private TowerItem _upgradeNext;
+  public TowerItem UpgradeNext => _upgradeNext;
+
   protected TowerItemState _towerItemState = TowerItemState.PREVIEW;
   protected Timer _reloadTimer;
   protected FireZone _fireZone;
 
+  public void Setup(int Cost, TowerItem UpgradeNext)
+  {
+    _cost = Cost;
+    _upgradeNext = UpgradeNext;
+  }
 
   public void SetTowerItemState(TowerItemState state)
   {
@@ -36,6 +45,23 @@ public abstract partial class Tower : Area2D
   }
 
   abstract protected void OnReloadTimerTimeout();
+
+  public void Sell()
+  {
+    if (TowerPlacer.Instance.ReleasePosition(this))
+    {
+      Player.Instance.Wallet.Value += _cost;
+    }
+  }
+
+  public void Upgrade()
+  {
+    if (_upgradeNext == null) return;
+    if (TowerPlacer.Instance.UpgradeTower(this, _upgradeNext) != null)
+    {
+      Player.Instance.Wallet.Value -= _upgradeNext.Cost;
+    }
+  }
 }
 
 public interface ITowerStateListener

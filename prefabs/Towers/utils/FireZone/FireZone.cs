@@ -12,26 +12,33 @@ public partial class FireZone : CollisionShape2D, ITowerStateListener
 	private TowerItemState _currentState = TowerItemState.PREVIEW;
 
 	private RangeIndicator _rangeIndicator;
-	public RangeIndicator RangeIndicator { get => _rangeIndicator; }
+	public RangeIndicator RangeIndicator
+	{
+		get
+		{
+			if (_rangeIndicator == null) _rangeIndicator = GetNode<RangeIndicator>("RangeIndicator");
+			return _rangeIndicator;
+		}
+	}
 
 	private bool _isAreaSubscribed;
-	private bool _isHoverSubscribed;
-	private bool _shouldHighlightEnemies =>
-		_currentState == TowerItemState.PREVIEW || (_hoverZone != null && _hoverZone.IsHovered);
+	private bool _isHoverZoneSubscribed;
+	private bool _shouldHighlightEnemies;
+	private bool _getShouldHighlightEnemies => _currentState == TowerItemState.PREVIEW || _shouldHighlightEnemies;
 
 	public override void _Ready()
 	{
 		_rangeIndicator = GetNode<RangeIndicator>("RangeIndicator");
-		_rangeIndicator.SetRadius(((CircleShape2D)Shape).Radius);
 		_rangeIndicator.Setup(_hoverZone);
+		_rangeIndicator.SetRadius(((CircleShape2D)Shape).Radius);
 		SubscribeAreaEvents();
-		SubscribeHoverEvents();
+		SubscribeHoverZoneEvents();
 	}
 
 	public override void _ExitTree()
 	{
 		UnsubscribeAreaEvents();
-		UnsubscribeHoverEvents();
+		UnsubscribeHoverZoneEvents();
 		ResetTargetedEnemiesHighlited();
 		_targetedEnemies.Clear();
 		_targetEnemy = null;
@@ -63,7 +70,7 @@ public partial class FireZone : CollisionShape2D, ITowerStateListener
 
 	private void SubscribeAreaEvents()
 	{
-		if (_isAreaSubscribed)
+		if (_isAreaSubscribed || _actor == null)
 			return;
 
 		_actor.AreaEntered += OnAreaEntered;
@@ -73,7 +80,7 @@ public partial class FireZone : CollisionShape2D, ITowerStateListener
 
 	private void UnsubscribeAreaEvents()
 	{
-		if (!_isAreaSubscribed)
+		if (!_isAreaSubscribed || _actor == null)
 			return;
 
 		_actor.AreaEntered -= OnAreaEntered;
@@ -88,7 +95,7 @@ public partial class FireZone : CollisionShape2D, ITowerStateListener
 			return;
 
 		if (!_targetedEnemies.Contains(enemy)) _targetedEnemies.Add(enemy);
-		if (_shouldHighlightEnemies) MakeTargetEnemieHighlited(enemy);
+		if (_getShouldHighlightEnemies) MakeTargetEnemieHighlited(enemy);
 	}
 
 	private void OnAreaExited(Area2D area)
@@ -98,7 +105,7 @@ public partial class FireZone : CollisionShape2D, ITowerStateListener
 			return;
 
 		_targetedEnemies.Remove(enemy);
-		if (_shouldHighlightEnemies) ResetTargetEnemieHightlited(enemy);
+		if (_getShouldHighlightEnemies) ResetTargetEnemieHightlited(enemy);
 	}
 
 	private static Enemy ResolveEnemy(Area2D area)
@@ -110,36 +117,6 @@ public partial class FireZone : CollisionShape2D, ITowerStateListener
 		if (candidate is Enemy enemy)
 			return IsInstanceValid(enemy) ? enemy : null;
 		return null;
-	}
-
-	private void SubscribeHoverEvents()
-	{
-		if (_hoverZone == null || _isHoverSubscribed)
-			return;
-
-		_hoverZone.MouseEntered += OnMouseEntered;
-		_hoverZone.MouseExited += OnMouseExited;
-		_isHoverSubscribed = true;
-	}
-
-	private void UnsubscribeHoverEvents()
-	{
-		if (_hoverZone == null || !_isHoverSubscribed)
-			return;
-
-		_hoverZone.MouseEntered -= OnMouseEntered;
-		_hoverZone.MouseExited -= OnMouseExited;
-		_isHoverSubscribed = false;
-	}
-
-	private void OnMouseEntered()
-	{
-		MakeTargetedEnemiesHighlited();
-	}
-
-	private void OnMouseExited()
-	{
-		ResetTargetedEnemiesHighlited();
 	}
 
 	private void MakeTargetEnemieHighlited(Enemy enemy)
@@ -160,5 +137,32 @@ public partial class FireZone : CollisionShape2D, ITowerStateListener
 	private void ResetTargetedEnemiesHighlited()
 	{
 		_targetedEnemies.ForEach(ResetTargetEnemieHightlited);
+	}
+
+	private void SubscribeHoverZoneEvents()
+	{
+		if (_isHoverZoneSubscribed || _hoverZone == null) return;
+		_hoverZone.MouseEntered += OnHoverZoneMouseEntered;
+		_hoverZone.MouseExited += OnHoverZoneMouseExited;
+		_isHoverZoneSubscribed = true;
+	}
+
+	private void UnsubscribeHoverZoneEvents()
+	{
+		if (!_isHoverZoneSubscribed || _hoverZone == null) return;
+		_hoverZone.MouseEntered -= OnHoverZoneMouseEntered;
+		_hoverZone.MouseExited -= OnHoverZoneMouseExited;
+	}
+
+	private void OnHoverZoneMouseEntered()
+	{
+		MakeTargetedEnemiesHighlited();
+		_shouldHighlightEnemies = true;
+	}
+
+	private void OnHoverZoneMouseExited()
+	{
+		ResetTargetedEnemiesHighlited();
+		_shouldHighlightEnemies = false;
 	}
 }

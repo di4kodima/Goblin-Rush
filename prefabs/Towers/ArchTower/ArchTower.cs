@@ -9,7 +9,7 @@ public partial class ArchTower : Tower
 	public override void _Ready()
 	{
 		_reloadTimer = GetNodeOrNull<Timer>("ReloadTimer");
-		_bow = GetNode<Bow>("Bow");
+		_bow = GetNode<Bow>("Tower/Bow");
 		_fireZone = GetNode<FireZone>("FireZone");
 
 		if (_reloadTimer != null) _reloadTimer.Timeout += OnReloadTimerTimeout;
