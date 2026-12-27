@@ -10,9 +10,10 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vi5r7"]
 size = Vector2(52, 44)
 
-[node name="ArchTower1" type="Area2D" unique_id=361768240]
+[node name="ArchTower1" type="Area2D" unique_id=361768240 node_paths=PackedStringArray("FireZone")]
 collision_layer = 0
 script = ExtResource("1_w3rui")
+FireZone = NodePath("FireZone")
 
 [node name="UiController" parent="." unique_id=731327993 node_paths=PackedStringArray("_actor", "_hoverZone") instance=ExtResource("2_kfaul")]
 _actor = NodePath("..")

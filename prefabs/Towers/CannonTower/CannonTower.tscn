@@ -14,10 +14,11 @@ size = Vector2(50, 50)
 atlas = ExtResource("3_gpkvs")
 region = Rect2(17, 8, 30, 56)
 
-[node name="CannonTower" type="Area2D" unique_id=361768240]
+[node name="CannonTower" type="Area2D" unique_id=361768240 node_paths=PackedStringArray("FireZone")]
 collision_layer = 0
 script = ExtResource("1_3dq40")
-Damage = 70.0
+Damage = 100.0
+FireZone = NodePath("FireZone")
 
 [node name="UiController" parent="." unique_id=731327993 node_paths=PackedStringArray("_actor", "_hoverZone") instance=ExtResource("2_ics7q")]
 _actor = NodePath("..")

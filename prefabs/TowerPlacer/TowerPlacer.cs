@@ -229,6 +229,7 @@ public partial class TowerPlacer : Node2D
 		upgradeTower.Setup(upgradeNext.Cost, upgradeNext.UpgradeNext);
 		upgradeTower.GlobalPosition = tower.GlobalPosition;
 		upgradeTower.Visible = true;
+		upgradeTower.FireZone.RangeIndicator.Visible = false;
 		TowersContainer.AddChild(upgradeTower);
 		upgradeTower.SetTowerItemState(TowerItemState.PLACED);
 		tower.QueueFree();

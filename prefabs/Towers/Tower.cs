@@ -2,7 +2,8 @@ using Godot;
 
 public abstract partial class Tower : Area2D
 {
-  [Export] public float Damage { get; set; } = 25f;
+  [Export] public float Damage { get; private set; } = 25f;
+  [Export] public FireZone FireZone { get; private set; }
   private int _cost;
   private TowerItem _upgradeNext;
   public TowerItem UpgradeNext => _upgradeNext;
