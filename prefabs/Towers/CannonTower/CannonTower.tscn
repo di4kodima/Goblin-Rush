@@ -15,6 +15,7 @@ atlas = ExtResource("3_gpkvs")
 region = Rect2(17, 8, 30, 56)
 
 [node name="CannonTower" type="Area2D" unique_id=361768240 node_paths=PackedStringArray("FireZone")]
+y_sort_enabled = true
 collision_layer = 0
 script = ExtResource("1_3dq40")
 Damage = 100.0

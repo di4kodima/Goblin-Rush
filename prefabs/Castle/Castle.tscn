@@ -7,3 +7,4 @@
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1202057065]
 scale = Vector2(1.16098, 1.16098)
 texture = ExtResource("1_458oo")
+offset = Vector2(0, -24.04)
