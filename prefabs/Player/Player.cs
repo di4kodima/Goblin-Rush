@@ -4,7 +4,7 @@ using System;
 public partial class Player : Node
 {
 	public static Player Instance { get; private set; }
-	public Wallet Wallet;
+	public Wallet Wallet { get; private set; }
 	private int _hp;
 
 	[Export]
@@ -18,6 +18,11 @@ public partial class Player : Node
 		}
 	}
 
+	private PlayerCamera _playerCamera;
+
+	[Export]
+	private TileMapLayer TileMapLayer = null;
+
 	[Signal] delegate void HpEndedEventHandler();
 
 	public override void _Ready()
@@ -26,6 +31,9 @@ public partial class Player : Node
 		Wallet = GetNode<Wallet>("Wallet");
 		Globals.Instance.SyncPlayerStats();
 		HotBar.Instance?.UpdateTowerButtons();
+
+		_playerCamera = GetNode<PlayerCamera>("PlayerCamera");
+		_playerCamera?.Setup(TileMapLayer);
 	}
 
 	public override void _ExitTree()

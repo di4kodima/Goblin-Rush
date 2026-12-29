@@ -10,7 +10,10 @@ Hp = 3
 
 [node name="PlayerCamera" type="Camera2D" parent="." unique_id=750499294]
 zoom = Vector2(2, 2)
+limit_left = 0
 script = ExtResource("1_0udfl")
+MinZoom = 1.2000000000000002
+MaxZoom = 2.0
 
 [node name="Wallet" type="Node" parent="." unique_id=71564357]
 script = ExtResource("2_0udfl")

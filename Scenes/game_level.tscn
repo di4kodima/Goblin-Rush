@@ -162,7 +162,8 @@ point_count = 11
 y_sort_enabled = true
 script = ExtResource("1_6mi8o")
 
-[node name="Player" parent="." unique_id=1527669845 instance=ExtResource("1_u7uub")]
+[node name="Player" parent="." unique_id=1527669845 node_paths=PackedStringArray("TileMapLayer") instance=ExtResource("1_u7uub")]
+TileMapLayer = NodePath("../Map")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=1460117652]
 
