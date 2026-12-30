@@ -1,32 +1,34 @@
 [gd_scene format=4 uid="uid://le3nfsqnpln"]
 
 [ext_resource type="Script" uid="uid://dwg1ik4sgbaah" path="res://Scenes/GameLevel.cs" id="1_6mi8o"]
-[ext_resource type="Texture2D" uid="uid://ba1dm4y32b1j4" path="res://assets/Sprite.png" id="1_jcjmw"]
-[ext_resource type="PackedScene" uid="uid://drdl6i3anhlt2" path="res://prefabs/Player/Player.tscn" id="1_u7uub"]
-[ext_resource type="PackedScene" uid="uid://bre2baebuqbic" path="res://prefabs/Water/Water_MD_anim.tscn" id="3_g3g87"]
+[ext_resource type="Texture2D" uid="uid://ba1dm4y32b1j4" path="res://Assets/Sprite.png" id="1_jcjmw"]
+[ext_resource type="PackedScene" uid="uid://drdl6i3anhlt2" path="res://Prefabs/Player/Player.tscn" id="1_u7uub"]
+[ext_resource type="PackedScene" uid="uid://bre2baebuqbic" path="res://Prefabs/Water/Water_MD_anim.tscn" id="3_g3g87"]
 [ext_resource type="PackedScene" uid="uid://drk2x2xe3swir" path="res://ui/Stats/StatsHud.tscn" id="4_4ilpx"]
-[ext_resource type="Texture2D" uid="uid://c6kmihkc35g8l" path="res://assets/Animations/Environment.png" id="4_5x8s8"]
-[ext_resource type="PackedScene" uid="uid://caojkdyorkw3a" path="res://prefabs/TowerPlacer/TowerPlacer.tscn" id="4_6mi8o"]
-[ext_resource type="Resource" uid="uid://hly5dk7di5fo" path="res://prefabs/Towers/ArchTower/Level1/TowerItem.tres" id="4_aphk7"]
-[ext_resource type="PackedScene" uid="uid://cokhw4du58s8g" path="res://prefabs/Water/WaterCorner_DL.tscn" id="4_faur3"]
-[ext_resource type="PackedScene" uid="uid://b7k1wmu4u00d4" path="res://prefabs/Water/Water_MC_anim.tscn" id="4_w0fld"]
-[ext_resource type="PackedScene" uid="uid://7xpufjkgv5m4" path="res://prefabs/Water/WaterCorner_DR.tscn" id="5_5yh0p"]
-[ext_resource type="Resource" uid="uid://b30p6foeff2lu" path="res://prefabs/Towers/CannonTower/TowerItem.tres" id="5_qo105"]
-[ext_resource type="PackedScene" uid="uid://buuh4tadwh8if" path="res://prefabs/Water/Water_LD_anim.tscn" id="5_rn1up"]
-[ext_resource type="PackedScene" uid="uid://pwrrifik1qxm" path="res://prefabs/Water/Water_MT_anim.tscn" id="6_1m3u1"]
-[ext_resource type="PackedScene" uid="uid://gf4ilrvnk4db" path="res://prefabs/Water/WaterCorner_TL.tscn" id="6_bftu2"]
+[ext_resource type="Texture2D" uid="uid://c6kmihkc35g8l" path="res://Assets/Animations/Environment.png" id="4_5x8s8"]
+[ext_resource type="PackedScene" uid="uid://caojkdyorkw3a" path="res://Prefabs/TowerPlacer/TowerPlacer.tscn" id="4_6mi8o"]
+[ext_resource type="Resource" uid="uid://hly5dk7di5fo" path="res://Prefabs/Towers/ArchTower/Level1/TowerItem.tres" id="4_aphk7"]
+[ext_resource type="PackedScene" uid="uid://cokhw4du58s8g" path="res://Prefabs/Water/WaterCorner_DL.tscn" id="4_faur3"]
+[ext_resource type="PackedScene" uid="uid://b7k1wmu4u00d4" path="res://Prefabs/Water/Water_MC_anim.tscn" id="4_w0fld"]
+[ext_resource type="PackedScene" uid="uid://7xpufjkgv5m4" path="res://Prefabs/Water/WaterCorner_DR.tscn" id="5_5yh0p"]
+[ext_resource type="Resource" uid="uid://b30p6foeff2lu" path="res://Prefabs/Towers/CannonTower/TowerItem.tres" id="5_qo105"]
+[ext_resource type="PackedScene" uid="uid://buuh4tadwh8if" path="res://Prefabs/Water/Water_LD_anim.tscn" id="5_rn1up"]
+[ext_resource type="PackedScene" uid="uid://pwrrifik1qxm" path="res://Prefabs/Water/Water_MT_anim.tscn" id="6_1m3u1"]
+[ext_resource type="PackedScene" uid="uid://gf4ilrvnk4db" path="res://Prefabs/Water/WaterCorner_TL.tscn" id="6_bftu2"]
 [ext_resource type="PackedScene" uid="uid://bvtvldkpgh5aa" path="res://ui/HotBar/HotBar.tscn" id="6_mql7d"]
-[ext_resource type="PackedScene" uid="uid://dnp445c4ljewv" path="res://prefabs/Water/Water_RD_anim.tscn" id="7_oq34n"]
-[ext_resource type="PackedScene" uid="uid://cuxbfiimxobjv" path="res://prefabs/Water/WaterCorner_TR.tscn" id="7_t3xx2"]
-[ext_resource type="PackedScene" uid="uid://b3aisfq4i8arx" path="res://prefabs/Water/Water_TL_anim.tscn" id="8_nbrg5"]
-[ext_resource type="PackedScene" uid="uid://bew8jbgnxtev3" path="res://prefabs/Water/Water_TR_anim.tscn" id="9_acj1n"]
-[ext_resource type="PackedScene" uid="uid://0k302edovdgw" path="res://prefabs/Water/Water_ML_anim.tscn" id="10_oq34n"]
-[ext_resource type="PackedScene" uid="uid://dwtqn3v22tt6f" path="res://prefabs/Water/Water_MR_anim.tscn" id="11_nbrg5"]
-[ext_resource type="PackedScene" uid="uid://ditkhbkcdmrls" path="res://prefabs/spawner.tscn" id="18_t3xx2"]
+[ext_resource type="PackedScene" uid="uid://dnp445c4ljewv" path="res://Prefabs/Water/Water_RD_anim.tscn" id="7_oq34n"]
+[ext_resource type="PackedScene" uid="uid://cuxbfiimxobjv" path="res://Prefabs/Water/WaterCorner_TR.tscn" id="7_t3xx2"]
+[ext_resource type="PackedScene" uid="uid://b3aisfq4i8arx" path="res://Prefabs/Water/Water_TL_anim.tscn" id="8_nbrg5"]
+[ext_resource type="PackedScene" uid="uid://bew8jbgnxtev3" path="res://Prefabs/Water/Water_TR_anim.tscn" id="9_acj1n"]
+[ext_resource type="PackedScene" uid="uid://0k302edovdgw" path="res://Prefabs/Water/Water_ML_anim.tscn" id="10_oq34n"]
+[ext_resource type="PackedScene" uid="uid://dwtqn3v22tt6f" path="res://Prefabs/Water/Water_MR_anim.tscn" id="11_nbrg5"]
+[ext_resource type="PackedScene" uid="uid://ditkhbkcdmrls" path="res://Prefabs/Spawn/Spawner/spawner.tscn" id="18_t3xx2"]
 [ext_resource type="Script" uid="uid://d0n5a4icqjc4r" path="res://Scripts/CS/Wave.cs" id="19_4ilpx"]
-[ext_resource type="Script" uid="uid://btm0edfuwgqoq" path="res://Scripts/CS/WaveEnemyData.cs" id="20_b78im"]
-[ext_resource type="PackedScene" uid="uid://cl5vyvsfnmcji" path="res://prefabs/Castle/Castle.tscn" id="25_b78im"]
-[ext_resource type="PackedScene" uid="uid://blmh1u4u7i16i" path="res://prefabs/Enemies/Orc/Orc.tscn" id="26_qo105"]
+[ext_resource type="Script" uid="uid://bbllh6a2mqy6v" path="res://Prefabs/Spawn/Spawner/EnemyRow.cs" id="25_aphk7"]
+[ext_resource type="PackedScene" uid="uid://cl5vyvsfnmcji" path="res://Prefabs/Castle/Castle.tscn" id="25_b78im"]
+[ext_resource type="PackedScene" uid="uid://qe372wsen5sf" path="res://Prefabs/Enemies/Goblin/Goblin.tscn" id="26_fr8xg"]
+[ext_resource type="PackedScene" uid="uid://blmh1u4u7i16i" path="res://Prefabs/Enemies/Orc/Orc.tscn" id="26_qo105"]
+[ext_resource type="Script" uid="uid://wgtu3vausgje" path="res://Prefabs/Spawn/Spawner/EnemyStack.cs" id="27_fr8xg"]
 
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_w0fld"]
 scenes/1/scene = ExtResource("3_g3g87")
@@ -139,17 +141,32 @@ texture_region_size = Vector2i(32, 32)
 tile_size = Vector2i(32, 32)
 sources/1 = SubResource("TileSetAtlasSource_g3g87")
 
-[sub_resource type="Resource" id="Resource_qo105"]
-script = ExtResource("20_b78im")
+[sub_resource type="Resource" id="Resource_arykl"]
+script = ExtResource("25_aphk7")
 enemy = ExtResource("26_qo105")
-Path2D = NodePath("../Path2D")
-count = 10
-metadata/_custom_type_script = "uid://btm0edfuwgqoq"
+count = 5
+delay = 2.0
+path = NodePath("../Path2D")
+metadata/_custom_type_script = "uid://bbllh6a2mqy6v"
 
-[sub_resource type="Resource" id="Resource_4ilpx"]
+[sub_resource type="Resource" id="Resource_02y8k"]
+script = ExtResource("25_aphk7")
+enemy = ExtResource("26_fr8xg")
+count = 5
+delay = 3.0
+path = NodePath("../Path2D")
+metadata/_custom_type_script = "uid://bbllh6a2mqy6v"
+
+[sub_resource type="Resource" id="Resource_jrnmj"]
+script = ExtResource("27_fr8xg")
+enemyRows = Array[Object]([SubResource("Resource_arykl"), SubResource("Resource_02y8k")])
+count = 5
+delay = 10.0
+metadata/_custom_type_script = "uid://wgtu3vausgje"
+
+[sub_resource type="Resource" id="Resource_d8hbt"]
 script = ExtResource("19_4ilpx")
-EnemyList = Array[Object]([SubResource("Resource_qo105")])
-SpawnTime = 6.0
+Items = Array[Object]([SubResource("Resource_jrnmj")])
 metadata/_custom_type_script = "uid://d0n5a4icqjc4r"
 
 [sub_resource type="Curve2D" id="Curve2D_6mi8o"]
@@ -212,7 +229,7 @@ tile_map_data = PackedByteArray("AAAAAAEAAQAEAAAAAAACAAEAAQACAAAAAAAEAAAAAQACAAA
 tile_set = SubResource("TileSet_twmd7")
 
 [node name="Spawner" parent="." unique_id=315382949 instance=ExtResource("18_t3xx2")]
-Waves = Array[ExtResource("19_4ilpx")]([SubResource("Resource_4ilpx")])
+Waves = Array[ExtResource("19_4ilpx")]([SubResource("Resource_d8hbt")])
 
 [node name="Path2D" type="Path2D" parent="." unique_id=622226667]
 y_sort_enabled = true

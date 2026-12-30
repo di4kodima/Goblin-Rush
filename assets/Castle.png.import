@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://pkfkce8iee45"
-path="res://.godot/imported/Castle.png-1a8082c48e3399d5276da9b434794666.ctex"
+path="res://.godot/imported/Castle.png-0835762e073cb3e26e45e1a9fa49004a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Castle.png"
-dest_files=["res://.godot/imported/Castle.png-1a8082c48e3399d5276da9b434794666.ctex"]
+source_file="res://Assets/Castle.png"
+dest_files=["res://.godot/imported/Castle.png-0835762e073cb3e26e45e1a9fa49004a.ctex"]
 
 [params]
 

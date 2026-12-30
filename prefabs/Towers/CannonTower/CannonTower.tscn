@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bgyp1lmq7qjbo"]
 
-[ext_resource type="Script" uid="uid://b3uhxwa2ldh7t" path="res://prefabs/Towers/CannonTower/CannonTower.cs" id="1_3dq40"]
-[ext_resource type="PackedScene" uid="uid://cy8o6bhcvyuy0" path="res://prefabs/Towers/utils/UiController/UiController.tscn" id="2_ics7q"]
-[ext_resource type="PackedScene" uid="uid://dgvunwt4a378" path="res://prefabs/Towers/utils/FireZone/FireZone.tscn" id="2_q30r1"]
-[ext_resource type="Texture2D" uid="uid://duskc4m14lhks" path="res://assets/CannonTower.png" id="3_gpkvs"]
-[ext_resource type="PackedScene" uid="uid://bw4lpj0uiyd6" path="res://prefabs/Towers/CannonTower/Cannon/Cannon.tscn" id="4_te44y"]
-[ext_resource type="PackedScene" uid="uid://llxtawct13vu" path="res://prefabs/Towers/utils/HoverZone/HoverZone.tscn" id="5_kmt38"]
+[ext_resource type="Script" uid="uid://b3uhxwa2ldh7t" path="res://Prefabs/Towers/CannonTower/CannonTower.cs" id="1_3dq40"]
+[ext_resource type="PackedScene" uid="uid://cy8o6bhcvyuy0" path="res://Prefabs/Towers/utils/UiController/UiController.tscn" id="2_ics7q"]
+[ext_resource type="PackedScene" uid="uid://dgvunwt4a378" path="res://Prefabs/Towers/utils/FireZone/FireZone.tscn" id="2_q30r1"]
+[ext_resource type="Texture2D" uid="uid://duskc4m14lhks" path="res://Assets/CannonTower.png" id="3_gpkvs"]
+[ext_resource type="PackedScene" uid="uid://bw4lpj0uiyd6" path="res://Prefabs/Towers/CannonTower/Cannon/Cannon.tscn" id="4_te44y"]
+[ext_resource type="PackedScene" uid="uid://llxtawct13vu" path="res://Prefabs/Towers/utils/HoverZone/HoverZone.tscn" id="5_kmt38"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vi5r7"]
 size = Vector2(50, 50)
@@ -46,3 +46,4 @@ _actor = NodePath("../..")
 
 [node name="ReloadTimer" type="Timer" parent="." unique_id=590707709]
 wait_time = 0.8
+autostart = true

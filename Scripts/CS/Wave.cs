@@ -5,7 +5,5 @@ using System;
 public partial class Wave : Resource
 {
     [Export]
-    public Godot.Collections.Array<WaveEnemyData> EnemyList;
-    [Export]
-    public float SpawnTime;
+    public Godot.Collections.Array<WaveItem> Items;
 }

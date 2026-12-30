@@ -161,7 +161,7 @@ public partial class UiController : Node, ITowerStateListener
 		if (_state == TowerItemState.PREVIEW || _isPinned)
 			return;
 
-		if (!_hoverZoneInside && !_radialInside && IsInstanceValid(_closeTimer))
+		if (!_hoverZoneInside && !_radialInside && IsInstanceValid(_closeTimer) && _closeTimer.IsInsideTree())
 			_closeTimer.Start();
 	}
 
