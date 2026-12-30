@@ -2,7 +2,6 @@ using Godot;
 using Godot.Collections;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 [GlobalClass]
 public partial class Spawner : Node2D
@@ -11,14 +10,14 @@ public partial class Spawner : Node2D
     public Array<Wave> Waves { get; set; } = [];
 
     [Export]
-    Godot.Timer timer;
+    Timer timer;
 
     enum State { NoActive, SpawningWave }
 
     bool timerIsTimeout;
     State state = State.NoActive;
 
-    List<Tuple<PackedScene, float, NodePath>> WaveEnemies = new();
+    List<EnemyData> WaveEnemies = new();
 
     public override void _Ready()
     {
@@ -46,27 +45,22 @@ public partial class Spawner : Node2D
         SpawnEnemy();
     }
 
-    private void StartSpawn()
-    {
-
-    }
-
     private void SpawnEnemy()
     {
         var item = WaveEnemies[0];
-        var enemyScene = item.Item1;
+        var enemyScene = item.enemyScene;
         Enemy enemy = enemyScene.Instantiate<Enemy>();
-        var path = GetNode<Path2D>(item.Item3);
+        var path = GetNode<Path2D>(item.path);
         enemy.Position = path.Curve.GetPointPosition(0);
 
         path.AddChild(enemy);
         if (enemy.MoveComponent != null)
             enemy.MoveComponent.IsStatic = false;
 
-        WaveEnemies.Remove(item);
+        WaveEnemies.RemoveAt(0);
         if (WaveEnemies.Count <= 1)
             return;
-        timer.WaitTime = WaveEnemies[1].Item2;
+        timer.WaitTime = WaveEnemies[0].delay;
         timer.Start();
     }
 

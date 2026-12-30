@@ -14,12 +14,12 @@ public partial class EnemyRow : WaveItem
     [Export]
     public NodePath path;
 
-    public override List<Tuple<PackedScene, float, NodePath>> GetEnemies()
+    public override List<EnemyData> GetEnemies()
     {
-        List<Tuple<PackedScene, float, NodePath>> enemies = new();
+        List<EnemyData> enemies = new();
         for (int i = 0; i < count; i++)
         {
-            enemies.Add(new Tuple<PackedScene, float, NodePath>(enemy, delay, path));
+            enemies.Add(new EnemyData(enemy, delay, path));
         }
         return enemies;
     }

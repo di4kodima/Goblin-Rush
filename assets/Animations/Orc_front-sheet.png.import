@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://4s66tfcj35ae"
-path="res://.godot/imported/Orc_front-sheet.png-733f0cba963eeca257918649b56ec275.ctex"
+path="res://.godot/imported/Orc_front-sheet.png-e2946b8c2f26bcb24fc56adb4b4dc545.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Animations/Orc_front-sheet.png"
-dest_files=["res://.godot/imported/Orc_front-sheet.png-733f0cba963eeca257918649b56ec275.ctex"]
+source_file="res://assets/Animations/Orc_front-sheet.png"
+dest_files=["res://.godot/imported/Orc_front-sheet.png-e2946b8c2f26bcb24fc56adb4b4dc545.ctex"]
 
 [params]
 

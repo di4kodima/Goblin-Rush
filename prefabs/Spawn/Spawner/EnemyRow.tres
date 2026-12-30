@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EnemyRow" format=3 uid="uid://bpkuewjjo5ty0"]
+
+[ext_resource type="Script" uid="uid://bbllh6a2mqy6v" path="res://prefabs/Spawn/Spawner/EnemyRow.cs" id="1_acl0n"]
+
+[resource]
+script = ExtResource("1_acl0n")
+path = null
+metadata/_custom_type_script = "uid://bbllh6a2mqy6v"

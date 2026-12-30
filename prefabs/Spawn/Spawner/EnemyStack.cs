@@ -7,23 +7,27 @@ using System.Linq;
 public partial class EnemyStack : WaveItem
 {
     [Export]
-    EnemyRow[] enemyRows;
+    EnemyStackRow[] enemyStackRows;
     [Export]
     int count;
     [Export]
     float delay;
 
-    public override List<Tuple<PackedScene, float, NodePath>> GetEnemies()
+    public override List<EnemyData> GetEnemies()
     {
-        List<Tuple<PackedScene, float, NodePath>> enemies = new();
+        List<EnemyData> enemies = new();
         for (int i = 0; i < count; i++)
         {
-            enemies.Concat(enemyRows[0].GetEnemies());
-            for (int j = 1; j < enemyRows.Length; j++)
+            var enemiesInFirstRow = enemyStackRows[0].enemyRow.GetEnemies();
+            if (i > 0) enemiesInFirstRow[0].delay += delay;
+
+            enemies.AddRange(enemiesInFirstRow);
+            for (int j = 1; j < enemyStackRows.Length; j++)
             {
-                var e = enemyRows[j].GetEnemies();
-                e[0] = Tuple.Create(e[0].Item1, e[0].Item2 + delay, e[0].Item3);
-                enemies.AddRange(e);
+                var enemyStackRow = enemyStackRows[j];
+                var enemiesInRow = enemyStackRow.enemyRow.GetEnemies();
+                enemiesInRow[0].delay += enemyStackRow.delay;
+                enemies.AddRange(enemiesInRow);
             }
         }
         return enemies;
